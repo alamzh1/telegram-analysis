@@ -1,0 +1,3126 @@
+{
+ "name": "Тестовый чат",
+ "type": "private_group",
+ "id": 1,
+ "messages": [
+  {
+   "id": 1,
+   "type": "service",
+   "date": "2026-09-01T00:00:00",
+   "date_unixtime": "1788192000",
+   "actor": "Аня",
+   "actor_id": "user1001",
+   "action": "create_group",
+   "title": "Тестовый чат",
+   "text": ""
+  },
+  {
+   "id": 2,
+   "type": "message",
+   "date": "2026-09-01T08:45:40",
+   "date_unixtime": "1788223540",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "message",
+   "date": "2026-09-01T18:34:07",
+   "date_unixtime": "1788258847",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 4,
+   "type": "message",
+   "date": "2026-09-01T20:59:51",
+   "date_unixtime": "1788267591",
+   "from": "Борис",
+   "from_id": "user1002",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 5,
+   "type": "message",
+   "date": "2026-09-01T21:16:59",
+   "date_unixtime": "1788268619",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "спасибо большое! 😅"
+  },
+  {
+   "id": 6,
+   "type": "message",
+   "date": "2026-09-01T22:12:05",
+   "date_unixtime": "1788271925",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "message",
+   "date": "2026-09-01T22:26:05",
+   "date_unixtime": "1788272765",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 8,
+   "type": "message",
+   "date": "2026-09-01T23:56:46",
+   "date_unixtime": "1788278206",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 9,
+   "type": "message",
+   "date": "2026-09-02T09:18:14",
+   "date_unixtime": "1788311894",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "привет, как дела? 🙏"
+  },
+  {
+   "id": 10,
+   "type": "message",
+   "date": "2026-09-02T18:15:14",
+   "date_unixtime": "1788344114",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 11,
+   "type": "message",
+   "date": "2026-09-02T22:35:14",
+   "date_unixtime": "1788359714",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "message",
+   "date": "2026-09-02T22:56:35",
+   "date_unixtime": "1788360995",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса 🔥"
+  },
+  {
+   "id": 13,
+   "type": "message",
+   "date": "2026-09-03T09:19:31",
+   "date_unixtime": "1788398371",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 14,
+   "type": "message",
+   "date": "2026-09-03T09:35:18",
+   "date_unixtime": "1788399318",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "message",
+   "date": "2026-09-03T10:18:45",
+   "date_unixtime": "1788401925",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "привет, как дела? ❤️"
+  },
+  {
+   "id": 16,
+   "type": "message",
+   "date": "2026-09-03T12:49:18",
+   "date_unixtime": "1788410958",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я в метро, буду через полчаса ❤️"
+  },
+  {
+   "id": 17,
+   "type": "message",
+   "date": "2026-09-04T13:55:30",
+   "date_unixtime": "1788501330",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 18,
+   "type": "message",
+   "date": "2026-09-04T20:47:06",
+   "date_unixtime": "1788526026",
+   "from": "Борис",
+   "from_id": "user1002",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 19,
+   "type": "message",
+   "date": "2026-09-05T09:55:21",
+   "date_unixtime": "1788573321",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 20,
+   "type": "message",
+   "date": "2026-09-05T21:31:04",
+   "date_unixtime": "1788615064",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 21,
+   "type": "message",
+   "date": "2026-09-05T22:04:43",
+   "date_unixtime": "1788617083",
+   "from": "Вика",
+   "from_id": "user1003",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 22,
+   "type": "message",
+   "date": "2026-09-05T22:49:08",
+   "date_unixtime": "1788619748",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 23,
+   "type": "message",
+   "date": "2026-09-05T23:02:48",
+   "date_unixtime": "1788620568",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 24,
+   "type": "message",
+   "date": "2026-09-06T10:43:53",
+   "date_unixtime": "1788662633",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 25,
+   "type": "message",
+   "date": "2026-09-06T21:22:26",
+   "date_unixtime": "1788700946",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 26,
+   "type": "message",
+   "date": "2026-09-07T12:18:14",
+   "date_unixtime": "1788754694",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "привет, как дела? 🎉"
+  },
+  {
+   "id": 27,
+   "type": "message",
+   "date": "2026-09-07T21:39:26",
+   "date_unixtime": "1788788366",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага"
+  },
+  {
+   "id": 28,
+   "type": "message",
+   "date": "2026-09-07T23:47:57",
+   "date_unixtime": "1788796077",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились 👍"
+  },
+  {
+   "id": 29,
+   "type": "message",
+   "date": "2026-09-08T18:32:19",
+   "date_unixtime": "1788863539",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "смотри какой фильм нашла 😅"
+  },
+  {
+   "id": 30,
+   "type": "message",
+   "date": "2026-09-09T09:19:23",
+   "date_unixtime": "1788916763",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 31,
+   "type": "message",
+   "date": "2026-09-09T19:06:55",
+   "date_unixtime": "1788952015",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем 👨‍👩‍👧"
+  },
+  {
+   "id": 32,
+   "type": "message",
+   "date": "2026-09-09T22:31:05",
+   "date_unixtime": "1788964265",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 33,
+   "type": "message",
+   "date": "2026-09-09T22:56:23",
+   "date_unixtime": "1788965783",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 34,
+   "type": "message",
+   "date": "2026-09-09T23:59:56",
+   "date_unixtime": "1788969596",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "type": "message",
+   "date": "2026-09-10T08:30:50",
+   "date_unixtime": "1789000250",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 36,
+   "type": "message",
+   "date": "2026-09-10T10:24:44",
+   "date_unixtime": "1789007084",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей"
+  },
+  {
+   "id": 37,
+   "type": "message",
+   "date": "2026-09-10T13:52:09",
+   "date_unixtime": "1789019529",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 38,
+   "type": "message",
+   "date": "2026-09-10T19:59:45",
+   "date_unixtime": "1789041585",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 39,
+   "type": "message",
+   "date": "2026-09-10T21:11:46",
+   "date_unixtime": "1789045906",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "type": "message",
+   "date": "2026-09-11T11:32:05",
+   "date_unixtime": "1789097525",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "давай встретимся вечером 👍"
+  },
+  {
+   "id": 41,
+   "type": "message",
+   "date": "2026-09-11T12:05:39",
+   "date_unixtime": "1789099539",
+   "from": "Борис",
+   "from_id": "user1002",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 42,
+   "type": "message",
+   "date": "2026-09-11T13:38:47",
+   "date_unixtime": "1789105127",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 43,
+   "type": "message",
+   "date": "2026-09-11T20:38:47",
+   "date_unixtime": "1789130327",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 44,
+   "type": "message",
+   "date": "2026-09-13T10:01:02",
+   "date_unixtime": "1789264862",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага"
+  },
+  {
+   "id": 45,
+   "type": "message",
+   "date": "2026-09-13T11:06:42",
+   "date_unixtime": "1789268802",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "ага"
+  },
+  {
+   "id": 46,
+   "type": "message",
+   "date": "2026-09-13T12:23:48",
+   "date_unixtime": "1789273428",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 47,
+   "type": "message",
+   "date": "2026-09-13T13:13:03",
+   "date_unixtime": "1789276383",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "отличная идея, давай сделаем 🎉"
+  },
+  {
+   "id": 48,
+   "type": "message",
+   "date": "2026-09-13T16:07:34",
+   "date_unixtime": "1789286854",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 49,
+   "type": "message",
+   "date": "2026-09-13T19:42:24",
+   "date_unixtime": "1789299744",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 50,
+   "type": "message",
+   "date": "2026-09-13T22:32:47",
+   "date_unixtime": "1789309967",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага"
+  },
+  {
+   "id": 51,
+   "type": "message",
+   "date": "2026-09-14T09:26:26",
+   "date_unixtime": "1789349186",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса 😅"
+  },
+  {
+   "id": 52,
+   "type": "message",
+   "date": "2026-09-14T14:16:42",
+   "date_unixtime": "1789366602",
+   "from": "Вика",
+   "from_id": "user1003",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 53,
+   "type": "message",
+   "date": "2026-09-14T15:15:16",
+   "date_unixtime": "1789370116",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 54,
+   "type": "message",
+   "date": "2026-09-14T18:35:08",
+   "date_unixtime": "1789382108",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 55,
+   "type": "message",
+   "date": "2026-09-14T21:44:16",
+   "date_unixtime": "1789393456",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей 😂"
+  },
+  {
+   "id": 56,
+   "type": "message",
+   "date": "2026-09-15T12:01:42",
+   "date_unixtime": "1789444902",
+   "from": "Борис",
+   "from_id": "user1002",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 57,
+   "type": "message",
+   "date": "2026-09-15T19:02:20",
+   "date_unixtime": "1789470140",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 58,
+   "type": "message",
+   "date": "2026-09-15T19:40:16",
+   "date_unixtime": "1789472416",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 59,
+   "type": "message",
+   "date": "2026-09-15T22:38:01",
+   "date_unixtime": "1789483081",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 60,
+   "type": "message",
+   "date": "2026-09-15T23:46:43",
+   "date_unixtime": "1789487203",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "type": "message",
+   "date": "2026-09-16T09:28:51",
+   "date_unixtime": "1789522131",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 62,
+   "type": "message",
+   "date": "2026-09-16T09:29:08",
+   "date_unixtime": "1789522148",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага"
+  },
+  {
+   "id": 63,
+   "type": "message",
+   "date": "2026-09-16T10:35:04",
+   "date_unixtime": "1789526104",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "купи хлеб по дороге домой 👍"
+  },
+  {
+   "id": 64,
+   "type": "message",
+   "date": "2026-09-16T10:53:01",
+   "date_unixtime": "1789527181",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра 🎉"
+  },
+  {
+   "id": 65,
+   "type": "message",
+   "date": "2026-09-16T12:26:31",
+   "date_unixtime": "1789532791",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "погода сегодня отличная 👨‍👩‍👧"
+  },
+  {
+   "id": 66,
+   "type": "message",
+   "date": "2026-09-16T12:30:42",
+   "date_unixtime": "1789533042",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "всё нормально, работаю над проектом 😅"
+  },
+  {
+   "id": 67,
+   "type": "message",
+   "date": "2026-09-16T13:42:31",
+   "date_unixtime": "1789537351",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 68,
+   "type": "message",
+   "date": "2026-09-16T13:42:37",
+   "date_unixtime": "1789537357",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра 👨‍👩‍👧"
+  },
+  {
+   "id": 69,
+   "type": "message",
+   "date": "2026-09-16T22:08:24",
+   "date_unixtime": "1789567704",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "type": "message",
+   "date": "2026-09-16T23:06:22",
+   "date_unixtime": "1789571182",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 71,
+   "type": "message",
+   "date": "2026-09-17T08:05:40",
+   "date_unixtime": "1789603540",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "спасибо большое! 😂"
+  },
+  {
+   "id": 72,
+   "type": "message",
+   "date": "2026-09-17T10:37:16",
+   "date_unixtime": "1789612636",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 73,
+   "type": "message",
+   "date": "2026-09-17T10:53:40",
+   "date_unixtime": "1789613620",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага"
+  },
+  {
+   "id": 74,
+   "type": "message",
+   "date": "2026-09-17T10:59:22",
+   "date_unixtime": "1789613962",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага 👨‍👩‍👧"
+  },
+  {
+   "id": 75,
+   "type": "message",
+   "date": "2026-09-17T13:07:49",
+   "date_unixtime": "1789621669",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 76,
+   "type": "message",
+   "date": "2026-09-17T23:37:42",
+   "date_unixtime": "1789659462",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "type": "message",
+   "date": "2026-09-17T23:48:46",
+   "date_unixtime": "1789660126",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 78,
+   "type": "message",
+   "date": "2026-09-18T09:00:21",
+   "date_unixtime": "1789693221",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 79,
+   "type": "message",
+   "date": "2026-09-18T09:48:51",
+   "date_unixtime": "1789696131",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 80,
+   "type": "message",
+   "date": "2026-09-18T11:44:23",
+   "date_unixtime": "1789703063",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "отличная идея, давай сделаем 😅"
+  },
+  {
+   "id": 81,
+   "type": "message",
+   "date": "2026-09-18T15:41:32",
+   "date_unixtime": "1789717292",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 82,
+   "type": "message",
+   "date": "2026-09-18T20:48:33",
+   "date_unixtime": "1789735713",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "type": "message",
+   "date": "2026-09-18T21:31:01",
+   "date_unixtime": "1789738261",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 84,
+   "type": "message",
+   "date": "2026-09-18T22:44:56",
+   "date_unixtime": "1789742696",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "type": "message",
+   "date": "2026-09-19T13:47:26",
+   "date_unixtime": "1789796846",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 86,
+   "type": "message",
+   "date": "2026-09-19T18:23:27",
+   "date_unixtime": "1789813407",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "смотри какой фильм нашла ❤️"
+  },
+  {
+   "id": 87,
+   "type": "message",
+   "date": "2026-09-19T21:30:28",
+   "date_unixtime": "1789824628",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 88,
+   "type": "message",
+   "date": "2026-09-19T22:13:45",
+   "date_unixtime": "1789827225",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером 🎉"
+  },
+  {
+   "id": 89,
+   "type": "message",
+   "date": "2026-09-19T23:34:10",
+   "date_unixtime": "1789832050",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 90,
+   "type": "message",
+   "date": "2026-09-20T09:45:34",
+   "date_unixtime": "1789868734",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 91,
+   "type": "message",
+   "date": "2026-09-20T11:15:07",
+   "date_unixtime": "1789874107",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 92,
+   "type": "message",
+   "date": "2026-09-20T11:56:08",
+   "date_unixtime": "1789876568",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 93,
+   "type": "message",
+   "date": "2026-09-20T13:14:07",
+   "date_unixtime": "1789881247",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 94,
+   "type": "message",
+   "date": "2026-09-20T20:51:07",
+   "date_unixtime": "1789908667",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "хорошо, договорились 🙏"
+  },
+  {
+   "id": 95,
+   "type": "message",
+   "date": "2026-09-20T22:27:19",
+   "date_unixtime": "1789914439",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 96,
+   "type": "message",
+   "date": "2026-09-20T23:25:17",
+   "date_unixtime": "1789917917",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 97,
+   "type": "message",
+   "date": "2026-09-21T08:47:34",
+   "date_unixtime": "1789951654",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 98,
+   "type": "message",
+   "date": "2026-09-21T09:14:52",
+   "date_unixtime": "1789953292",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 99,
+   "type": "message",
+   "date": "2026-09-21T10:29:20",
+   "date_unixtime": "1789957760",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "кто идёт в кино в субботу?"
+  },
+  {
+   "id": 100,
+   "type": "message",
+   "date": "2026-09-21T19:44:18",
+   "date_unixtime": "1789991058",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 101,
+   "type": "message",
+   "date": "2026-09-21T21:17:04",
+   "date_unixtime": "1789996624",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 102,
+   "type": "message",
+   "date": "2026-09-22T08:18:27",
+   "date_unixtime": "1790036307",
+   "from": "Борис",
+   "from_id": "user1002",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 103,
+   "type": "message",
+   "date": "2026-09-22T08:29:04",
+   "date_unixtime": "1790036944",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 104,
+   "type": "message",
+   "date": "2026-09-22T08:31:54",
+   "date_unixtime": "1790037114",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 105,
+   "type": "message",
+   "date": "2026-09-22T13:55:04",
+   "date_unixtime": "1790056504",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "type": "message",
+   "date": "2026-09-22T13:57:34",
+   "date_unixtime": "1790056654",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 107,
+   "type": "message",
+   "date": "2026-09-22T22:44:25",
+   "date_unixtime": "1790088265",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 108,
+   "type": "message",
+   "date": "2026-09-23T10:42:17",
+   "date_unixtime": "1790131337",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 109,
+   "type": "message",
+   "date": "2026-09-23T13:38:16",
+   "date_unixtime": "1790141896",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей ❤️"
+  },
+  {
+   "id": 110,
+   "type": "message",
+   "date": "2026-09-23T13:48:24",
+   "date_unixtime": "1790142504",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 111,
+   "type": "message",
+   "date": "2026-09-23T22:18:44",
+   "date_unixtime": "1790173124",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей 👍"
+  },
+  {
+   "id": 112,
+   "type": "message",
+   "date": "2026-09-23T22:19:40",
+   "date_unixtime": "1790173180",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей"
+  },
+  {
+   "id": 113,
+   "type": "message",
+   "date": "2026-09-24T09:32:41",
+   "date_unixtime": "1790213561",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 114,
+   "type": "message",
+   "date": "2026-09-24T23:57:53",
+   "date_unixtime": "1790265473",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "отличная идея, давай сделаем 👨‍👩‍👧"
+  },
+  {
+   "id": 115,
+   "type": "message",
+   "date": "2026-09-25T11:35:18",
+   "date_unixtime": "1790307318",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "привет, как дела?"
+  },
+  {
+   "id": 116,
+   "type": "message",
+   "date": "2026-09-25T15:40:45",
+   "date_unixtime": "1790322045",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 117,
+   "type": "message",
+   "date": "2026-09-25T16:45:12",
+   "date_unixtime": "1790325912",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "type": "message",
+   "date": "2026-09-25T19:25:15",
+   "date_unixtime": "1790335515",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "не забудь про встречу завтра ❤️"
+  },
+  {
+   "id": 119,
+   "type": "message",
+   "date": "2026-09-25T21:06:15",
+   "date_unixtime": "1790341575",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 120,
+   "type": "message",
+   "date": "2026-09-25T22:44:01",
+   "date_unixtime": "1790347441",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 121,
+   "type": "message",
+   "date": "2026-09-26T11:56:36",
+   "date_unixtime": "1790394996",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "отличная идея, давай сделаем 🙏"
+  },
+  {
+   "id": 122,
+   "type": "message",
+   "date": "2026-09-26T19:09:16",
+   "date_unixtime": "1790420956",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 123,
+   "type": "message",
+   "date": "2026-09-27T08:12:33",
+   "date_unixtime": "1790467953",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 124,
+   "type": "message",
+   "date": "2026-09-27T15:53:05",
+   "date_unixtime": "1790495585",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 125,
+   "type": "message",
+   "date": "2026-09-27T18:59:50",
+   "date_unixtime": "1790506790",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 126,
+   "type": "message",
+   "date": "2026-09-27T20:38:50",
+   "date_unixtime": "1790512730",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 127,
+   "type": "message",
+   "date": "2026-09-27T21:35:48",
+   "date_unixtime": "1790516148",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 128,
+   "type": "message",
+   "date": "2026-09-27T21:44:38",
+   "date_unixtime": "1790516678",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились 🔥"
+  },
+  {
+   "id": 129,
+   "type": "message",
+   "date": "2026-09-27T23:36:12",
+   "date_unixtime": "1790523372",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 130,
+   "type": "message",
+   "date": "2026-09-28T13:17:09",
+   "date_unixtime": "1790572629",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 131,
+   "type": "message",
+   "date": "2026-09-28T20:25:23",
+   "date_unixtime": "1790598323",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 132,
+   "type": "message",
+   "date": "2026-09-28T20:32:07",
+   "date_unixtime": "1790598727",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "окей"
+  },
+  {
+   "id": 133,
+   "type": "message",
+   "date": "2026-09-28T21:29:55",
+   "date_unixtime": "1790602195",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 134,
+   "type": "message",
+   "date": "2026-09-28T23:20:38",
+   "date_unixtime": "1790608838",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 135,
+   "type": "message",
+   "date": "2026-09-29T09:45:18",
+   "date_unixtime": "1790646318",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 136,
+   "type": "message",
+   "date": "2026-09-29T10:27:11",
+   "date_unixtime": "1790648831",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 137,
+   "type": "message",
+   "date": "2026-09-29T11:15:14",
+   "date_unixtime": "1790651714",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 138,
+   "type": "message",
+   "date": "2026-09-29T11:33:58",
+   "date_unixtime": "1790652838",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "ахаха это лучшее что я видел ❤️"
+  },
+  {
+   "id": 139,
+   "type": "message",
+   "date": "2026-09-29T16:07:01",
+   "date_unixtime": "1790669221",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 140,
+   "type": "message",
+   "date": "2026-09-29T21:43:13",
+   "date_unixtime": "1790689393",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 141,
+   "type": "message",
+   "date": "2026-09-29T22:30:22",
+   "date_unixtime": "1790692222",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "ага 🙏"
+  },
+  {
+   "id": 142,
+   "type": "message",
+   "date": "2026-09-30T15:19:52",
+   "date_unixtime": "1790752792",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 143,
+   "type": "message",
+   "date": "2026-09-30T18:27:44",
+   "date_unixtime": "1790764064",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "text": ""
+  },
+  {
+   "id": 144,
+   "type": "message",
+   "date": "2026-09-30T18:41:26",
+   "date_unixtime": "1790764886",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 145,
+   "type": "message",
+   "date": "2026-09-30T21:03:13",
+   "date_unixtime": "1790773393",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 146,
+   "type": "message",
+   "date": "2026-09-30T23:53:23",
+   "date_unixtime": "1790783603",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 147,
+   "type": "message",
+   "date": "2026-10-01T10:29:35",
+   "date_unixtime": "1790821775",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 148,
+   "type": "message",
+   "date": "2026-10-01T12:50:30",
+   "date_unixtime": "1790830230",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "привет, как дела?"
+  },
+  {
+   "id": 149,
+   "type": "message",
+   "date": "2026-10-01T22:10:16",
+   "date_unixtime": "1790863816",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "👍",
+   "text": ""
+  },
+  {
+   "id": 150,
+   "type": "message",
+   "date": "2026-10-01T22:54:49",
+   "date_unixtime": "1790866489",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 151,
+   "type": "message",
+   "date": "2026-10-01T23:45:31",
+   "date_unixtime": "1790869531",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага 😅"
+  },
+  {
+   "id": 152,
+   "type": "message",
+   "date": "2026-10-02T08:07:59",
+   "date_unixtime": "1790899679",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я сегодня не успеваю, давай завтра 👨‍👩‍👧"
+  },
+  {
+   "id": 153,
+   "type": "message",
+   "date": "2026-10-02T10:22:51",
+   "date_unixtime": "1790907771",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились 🎉"
+  },
+  {
+   "id": 154,
+   "type": "message",
+   "date": "2026-10-02T19:05:38",
+   "date_unixtime": "1790939138",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "привет, как дела?"
+  },
+  {
+   "id": 155,
+   "type": "message",
+   "date": "2026-10-02T22:02:39",
+   "date_unixtime": "1790949759",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "смотри какой фильм нашла 😂"
+  },
+  {
+   "id": 156,
+   "type": "message",
+   "date": "2026-10-03T09:42:55",
+   "date_unixtime": "1790991775",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 157,
+   "type": "message",
+   "date": "2026-10-03T10:32:58",
+   "date_unixtime": "1790994778",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 158,
+   "type": "message",
+   "date": "2026-10-03T19:53:58",
+   "date_unixtime": "1791028438",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 159,
+   "type": "message",
+   "date": "2026-10-04T21:36:43",
+   "date_unixtime": "1791121003",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "text": ""
+  },
+  {
+   "id": 160,
+   "type": "message",
+   "date": "2026-10-04T23:28:58",
+   "date_unixtime": "1791127738",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра 👨‍👩‍👧"
+  },
+  {
+   "id": 161,
+   "type": "message",
+   "date": "2026-10-05T08:47:20",
+   "date_unixtime": "1791161240",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 162,
+   "type": "message",
+   "date": "2026-10-05T11:58:25",
+   "date_unixtime": "1791172705",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 163,
+   "type": "message",
+   "date": "2026-10-06T09:19:18",
+   "date_unixtime": "1791249558",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 164,
+   "type": "message",
+   "date": "2026-10-06T11:03:41",
+   "date_unixtime": "1791255821",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "завтра экзамен, надо готовиться 🙏"
+  },
+  {
+   "id": 165,
+   "type": "message",
+   "date": "2026-10-06T15:22:44",
+   "date_unixtime": "1791271364",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 166,
+   "type": "message",
+   "date": "2026-10-06T22:22:27",
+   "date_unixtime": "1791296547",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 167,
+   "type": "message",
+   "date": "2026-10-07T08:04:34",
+   "date_unixtime": "1791331474",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 168,
+   "type": "message",
+   "date": "2026-10-07T08:22:34",
+   "date_unixtime": "1791332554",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "всё нормально, работаю над проектом 😂"
+  },
+  {
+   "id": 169,
+   "type": "message",
+   "date": "2026-10-07T09:05:46",
+   "date_unixtime": "1791335146",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 170,
+   "type": "message",
+   "date": "2026-10-07T10:16:02",
+   "date_unixtime": "1791339362",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей"
+  },
+  {
+   "id": 171,
+   "type": "message",
+   "date": "2026-10-07T11:48:48",
+   "date_unixtime": "1791344928",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "купи хлеб по дороге домой 🔥"
+  },
+  {
+   "id": 172,
+   "type": "message",
+   "date": "2026-10-07T23:20:13",
+   "date_unixtime": "1791386413",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 173,
+   "type": "message",
+   "date": "2026-10-08T11:48:43",
+   "date_unixtime": "1791431323",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 174,
+   "type": "message",
+   "date": "2026-10-08T13:46:08",
+   "date_unixtime": "1791438368",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей"
+  },
+  {
+   "id": 175,
+   "type": "message",
+   "date": "2026-10-08T13:55:06",
+   "date_unixtime": "1791438906",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей"
+  },
+  {
+   "id": 176,
+   "type": "message",
+   "date": "2026-10-08T15:20:54",
+   "date_unixtime": "1791444054",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "type": "message",
+   "date": "2026-10-08T19:02:01",
+   "date_unixtime": "1791457321",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 178,
+   "type": "message",
+   "date": "2026-10-08T21:32:58",
+   "date_unixtime": "1791466378",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 179,
+   "type": "message",
+   "date": "2026-10-08T21:40:52",
+   "date_unixtime": "1791466852",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "👍",
+   "text": ""
+  },
+  {
+   "id": 180,
+   "type": "message",
+   "date": "2026-10-08T22:33:20",
+   "date_unixtime": "1791470000",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "завтра экзамен, надо готовиться 🙏"
+  },
+  {
+   "id": 181,
+   "type": "message",
+   "date": "2026-10-08T22:42:31",
+   "date_unixtime": "1791470551",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 182,
+   "type": "message",
+   "date": "2026-10-09T09:39:05",
+   "date_unixtime": "1791509945",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 183,
+   "type": "message",
+   "date": "2026-10-09T14:45:10",
+   "date_unixtime": "1791528310",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 184,
+   "type": "message",
+   "date": "2026-10-09T19:13:59",
+   "date_unixtime": "1791544439",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "ага 😂"
+  },
+  {
+   "id": 185,
+   "type": "message",
+   "date": "2026-10-09T21:22:46",
+   "date_unixtime": "1791552166",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 186,
+   "type": "message",
+   "date": "2026-10-09T21:33:16",
+   "date_unixtime": "1791552796",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 187,
+   "type": "message",
+   "date": "2026-10-10T10:41:04",
+   "date_unixtime": "1791600064",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 188,
+   "type": "message",
+   "date": "2026-10-10T14:31:58",
+   "date_unixtime": "1791613918",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "хорошо, договорились 👍"
+  },
+  {
+   "id": 189,
+   "type": "message",
+   "date": "2026-10-10T15:36:12",
+   "date_unixtime": "1791617772",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 190,
+   "type": "message",
+   "date": "2026-10-11T13:53:40",
+   "date_unixtime": "1791698020",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 191,
+   "type": "message",
+   "date": "2026-10-11T18:10:47",
+   "date_unixtime": "1791713447",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 192,
+   "type": "message",
+   "date": "2026-10-11T23:58:18",
+   "date_unixtime": "1791734298",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 193,
+   "type": "message",
+   "date": "2026-10-12T11:19:50",
+   "date_unixtime": "1791775190",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "купи хлеб по дороге домой 👍"
+  },
+  {
+   "id": 194,
+   "type": "message",
+   "date": "2026-10-12T12:31:02",
+   "date_unixtime": "1791779462",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "👍",
+   "text": ""
+  },
+  {
+   "id": 195,
+   "type": "message",
+   "date": "2026-10-12T18:39:51",
+   "date_unixtime": "1791801591",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "окей"
+  },
+  {
+   "id": 196,
+   "type": "message",
+   "date": "2026-10-13T08:05:41",
+   "date_unixtime": "1791849941",
+   "from": "Борис",
+   "from_id": "user1002",
+   "forwarded_from": "Мемы каждый день",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 197,
+   "type": "message",
+   "date": "2026-10-13T09:54:10",
+   "date_unixtime": "1791856450",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "кто идёт в кино в субботу?"
+  },
+  {
+   "id": 198,
+   "type": "message",
+   "date": "2026-10-13T09:57:51",
+   "date_unixtime": "1791856671",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра ❤️"
+  },
+  {
+   "id": 199,
+   "type": "message",
+   "date": "2026-10-13T13:39:20",
+   "date_unixtime": "1791869960",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились 🎉"
+  },
+  {
+   "id": 200,
+   "type": "message",
+   "date": "2026-10-13T22:35:38",
+   "date_unixtime": "1791902138",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 201,
+   "type": "message",
+   "date": "2026-10-13T23:19:29",
+   "date_unixtime": "1791904769",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 202,
+   "type": "message",
+   "date": "2026-10-13T23:23:28",
+   "date_unixtime": "1791905008",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 203,
+   "type": "message",
+   "date": "2026-10-13T23:39:21",
+   "date_unixtime": "1791905961",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 204,
+   "type": "message",
+   "date": "2026-10-13T23:44:34",
+   "date_unixtime": "1791906274",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 205,
+   "type": "message",
+   "date": "2026-10-13T23:51:15",
+   "date_unixtime": "1791906675",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 206,
+   "type": "message",
+   "date": "2026-10-13T23:51:25",
+   "date_unixtime": "1791906685",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 207,
+   "type": "message",
+   "date": "2026-10-14T08:03:25",
+   "date_unixtime": "1791936205",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я в метро, буду через полчаса 👍"
+  },
+  {
+   "id": 208,
+   "type": "message",
+   "date": "2026-10-14T08:09:09",
+   "date_unixtime": "1791936549",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 209,
+   "type": "message",
+   "date": "2026-10-14T08:38:40",
+   "date_unixtime": "1791938320",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 210,
+   "type": "message",
+   "date": "2026-10-14T12:40:06",
+   "date_unixtime": "1791952806",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "давай встретимся вечером 🙏"
+  },
+  {
+   "id": 211,
+   "type": "message",
+   "date": "2026-10-14T21:38:04",
+   "date_unixtime": "1791985084",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 212,
+   "type": "message",
+   "date": "2026-10-14T23:43:16",
+   "date_unixtime": "1791992596",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла"
+  },
+  {
+   "id": 213,
+   "type": "message",
+   "date": "2026-10-14T23:54:16",
+   "date_unixtime": "1791993256",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 214,
+   "type": "message",
+   "date": "2026-10-15T09:57:48",
+   "date_unixtime": "1792029468",
+   "from": "Аня",
+   "from_id": "user1001",
+   "forwarded_from": "Новости науки",
+   "text": "учёные открыли новую планету рядом с солнцем"
+  },
+  {
+   "id": 215,
+   "type": "message",
+   "date": "2026-10-15T14:12:13",
+   "date_unixtime": "1792044733",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "отличная идея, давай сделаем ❤️"
+  },
+  {
+   "id": 216,
+   "type": "message",
+   "date": "2026-10-15T15:29:54",
+   "date_unixtime": "1792049394",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 217,
+   "type": "message",
+   "date": "2026-10-15T21:18:42",
+   "date_unixtime": "1792070322",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 218,
+   "type": "message",
+   "date": "2026-10-15T23:15:06",
+   "date_unixtime": "1792077306",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 219,
+   "type": "message",
+   "date": "2026-10-16T08:28:10",
+   "date_unixtime": "1792110490",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я в метро, буду через полчаса 😅"
+  },
+  {
+   "id": 220,
+   "type": "message",
+   "date": "2026-10-16T13:26:53",
+   "date_unixtime": "1792128413",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 221,
+   "type": "message",
+   "date": "2026-10-16T19:24:42",
+   "date_unixtime": "1792149882",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 222,
+   "type": "message",
+   "date": "2026-10-16T20:26:14",
+   "date_unixtime": "1792153574",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "смотри какой фильм нашла 🙏"
+  },
+  {
+   "id": 223,
+   "type": "message",
+   "date": "2026-10-16T21:35:00",
+   "date_unixtime": "1792157700",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 224,
+   "type": "message",
+   "date": "2026-10-17T10:10:29",
+   "date_unixtime": "1792203029",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "text": ""
+  },
+  {
+   "id": 225,
+   "type": "message",
+   "date": "2026-10-17T10:26:55",
+   "date_unixtime": "1792204015",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 226,
+   "type": "message",
+   "date": "2026-10-17T12:23:27",
+   "date_unixtime": "1792211007",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "ага"
+  },
+  {
+   "id": 227,
+   "type": "message",
+   "date": "2026-10-17T12:45:19",
+   "date_unixtime": "1792212319",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 228,
+   "type": "message",
+   "date": "2026-10-17T16:34:07",
+   "date_unixtime": "1792226047",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 229,
+   "type": "message",
+   "date": "2026-10-18T11:27:06",
+   "date_unixtime": "1792294026",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "окей 👍"
+  },
+  {
+   "id": 230,
+   "type": "message",
+   "date": "2026-10-18T13:50:59",
+   "date_unixtime": "1792302659",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 231,
+   "type": "message",
+   "date": "2026-10-18T22:03:22",
+   "date_unixtime": "1792332202",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "кто идёт в кино в субботу?"
+  },
+  {
+   "id": 232,
+   "type": "message",
+   "date": "2026-10-18T22:34:16",
+   "date_unixtime": "1792334056",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 233,
+   "type": "message",
+   "date": "2026-10-18T23:09:56",
+   "date_unixtime": "1792336196",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 234,
+   "type": "message",
+   "date": "2026-10-19T09:00:29",
+   "date_unixtime": "1792371629",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей 🙏"
+  },
+  {
+   "id": 235,
+   "type": "message",
+   "date": "2026-10-19T10:43:19",
+   "date_unixtime": "1792377799",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра"
+  },
+  {
+   "id": 236,
+   "type": "message",
+   "date": "2026-10-19T13:06:05",
+   "date_unixtime": "1792386365",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 237,
+   "type": "message",
+   "date": "2026-10-19T21:36:39",
+   "date_unixtime": "1792416999",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 238,
+   "type": "message",
+   "date": "2026-10-19T21:39:52",
+   "date_unixtime": "1792417192",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 239,
+   "type": "message",
+   "date": "2026-10-19T21:40:28",
+   "date_unixtime": "1792417228",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага ❤️"
+  },
+  {
+   "id": 240,
+   "type": "message",
+   "date": "2026-10-19T22:24:29",
+   "date_unixtime": "1792419869",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "завтра экзамен, надо готовиться ❤️"
+  },
+  {
+   "id": 241,
+   "type": "message",
+   "date": "2026-10-19T22:24:30",
+   "date_unixtime": "1792419870",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 242,
+   "type": "message",
+   "date": "2026-10-20T12:19:06",
+   "date_unixtime": "1792469946",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "не забудь про встречу завтра 👨‍👩‍👧"
+  },
+  {
+   "id": 243,
+   "type": "message",
+   "date": "2026-10-20T16:29:27",
+   "date_unixtime": "1792484967",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "проект почти готов, осталось написать отчёт 🙏"
+  },
+  {
+   "id": 244,
+   "type": "message",
+   "date": "2026-10-20T20:24:28",
+   "date_unixtime": "1792499068",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 245,
+   "type": "message",
+   "date": "2026-10-20T22:31:40",
+   "date_unixtime": "1792506700",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра 😂"
+  },
+  {
+   "id": 246,
+   "type": "message",
+   "date": "2026-10-20T22:58:00",
+   "date_unixtime": "1792508280",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага 😅"
+  },
+  {
+   "id": 247,
+   "type": "message",
+   "date": "2026-10-21T11:57:22",
+   "date_unixtime": "1792555042",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "окей"
+  },
+  {
+   "id": 248,
+   "type": "message",
+   "date": "2026-10-21T12:42:05",
+   "date_unixtime": "1792557725",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "я в метро, буду через полчаса 😅"
+  },
+  {
+   "id": 249,
+   "type": "message",
+   "date": "2026-10-21T22:38:41",
+   "date_unixtime": "1792593521",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 250,
+   "type": "message",
+   "date": "2026-10-21T22:42:45",
+   "date_unixtime": "1792593765",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 251,
+   "type": "message",
+   "date": "2026-10-21T23:06:24",
+   "date_unixtime": "1792595184",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "я сегодня не успеваю, давай завтра 👍"
+  },
+  {
+   "id": 252,
+   "type": "message",
+   "date": "2026-10-22T08:15:12",
+   "date_unixtime": "1792628112",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "завтра экзамен, надо готовиться"
+  },
+  {
+   "id": 253,
+   "type": "message",
+   "date": "2026-10-22T13:14:40",
+   "date_unixtime": "1792646080",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла 👨‍👩‍👧"
+  },
+  {
+   "id": 254,
+   "type": "message",
+   "date": "2026-10-22T14:56:26",
+   "date_unixtime": "1792652186",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "всё нормально, работаю над проектом 🙏"
+  },
+  {
+   "id": 255,
+   "type": "message",
+   "date": "2026-10-22T20:00:42",
+   "date_unixtime": "1792670442",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 256,
+   "type": "message",
+   "date": "2026-10-22T20:57:14",
+   "date_unixtime": "1792673834",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем 🙏"
+  },
+  {
+   "id": 257,
+   "type": "message",
+   "date": "2026-10-22T23:33:29",
+   "date_unixtime": "1792683209",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "type": "message",
+   "date": "2026-10-23T08:18:46",
+   "date_unixtime": "1792714726",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 259,
+   "type": "message",
+   "date": "2026-10-23T18:06:43",
+   "date_unixtime": "1792750003",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 260,
+   "type": "message",
+   "date": "2026-10-23T21:51:18",
+   "date_unixtime": "1792763478",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "погода сегодня отличная"
+  },
+  {
+   "id": 261,
+   "type": "message",
+   "date": "2026-10-23T22:02:29",
+   "date_unixtime": "1792764149",
+   "from": "Вика",
+   "from_id": "user1003",
+   "media_type": "sticker",
+   "sticker_emoji": "🐱",
+   "text": ""
+  },
+  {
+   "id": 262,
+   "type": "message",
+   "date": "2026-10-24T09:29:07",
+   "date_unixtime": "1792805347",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага"
+  },
+  {
+   "id": 263,
+   "type": "message",
+   "date": "2026-10-24T11:05:59",
+   "date_unixtime": "1792811159",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "привет, как дела?"
+  },
+  {
+   "id": 264,
+   "type": "message",
+   "date": "2026-10-24T13:15:03",
+   "date_unixtime": "1792818903",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "проект почти готов, осталось написать отчёт"
+  },
+  {
+   "id": 265,
+   "type": "message",
+   "date": "2026-10-24T16:34:47",
+   "date_unixtime": "1792830887",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 266,
+   "type": "message",
+   "date": "2026-10-24T18:37:35",
+   "date_unixtime": "1792838255",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "окей 🔥"
+  },
+  {
+   "id": 267,
+   "type": "message",
+   "date": "2026-10-24T19:58:08",
+   "date_unixtime": "1792843088",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "😂",
+   "text": ""
+  },
+  {
+   "id": 268,
+   "type": "message",
+   "date": "2026-10-24T22:21:01",
+   "date_unixtime": "1792851661",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 269,
+   "type": "message",
+   "date": "2026-10-24T22:45:19",
+   "date_unixtime": "1792853119",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ага 🔥"
+  },
+  {
+   "id": 270,
+   "type": "message",
+   "date": "2026-10-24T23:25:17",
+   "date_unixtime": "1792855517",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 271,
+   "type": "message",
+   "date": "2026-10-25T14:55:06",
+   "date_unixtime": "1792911306",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 272,
+   "type": "message",
+   "date": "2026-10-25T16:14:12",
+   "date_unixtime": "1792916052",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "я в метро, буду через полчаса"
+  },
+  {
+   "id": 273,
+   "type": "message",
+   "date": "2026-10-25T18:54:43",
+   "date_unixtime": "1792925683",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "отличная идея, давай сделаем"
+  },
+  {
+   "id": 274,
+   "type": "message",
+   "date": "2026-10-25T21:52:31",
+   "date_unixtime": "1792936351",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "хорошо, договорились"
+  },
+  {
+   "id": 275,
+   "type": "message",
+   "date": "2026-10-25T22:23:05",
+   "date_unixtime": "1792938185",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "спасибо большое!"
+  },
+  {
+   "id": 276,
+   "type": "message",
+   "date": "2026-10-26T08:09:40",
+   "date_unixtime": "1792973380",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 277,
+   "type": "message",
+   "date": "2026-10-26T11:17:49",
+   "date_unixtime": "1792984669",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 278,
+   "type": "message",
+   "date": "2026-10-26T11:43:46",
+   "date_unixtime": "1792986226",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "я в метро, буду через полчаса 😅"
+  },
+  {
+   "id": 279,
+   "type": "message",
+   "date": "2026-10-26T14:44:15",
+   "date_unixtime": "1792997055",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "кто идёт в кино в субботу?"
+  },
+  {
+   "id": 280,
+   "type": "message",
+   "date": "2026-10-26T21:04:43",
+   "date_unixtime": "1793019883",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 281,
+   "type": "message",
+   "date": "2026-10-26T21:11:03",
+   "date_unixtime": "1793020263",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "купи хлеб по дороге домой 👨‍👩‍👧"
+  },
+  {
+   "id": 282,
+   "type": "message",
+   "date": "2026-10-26T21:57:03",
+   "date_unixtime": "1793023023",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "окей"
+  },
+  {
+   "id": 283,
+   "type": "message",
+   "date": "2026-10-26T23:49:47",
+   "date_unixtime": "1793029787",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла 😅"
+  },
+  {
+   "id": 284,
+   "type": "message",
+   "date": "2026-10-27T09:47:35",
+   "date_unixtime": "1793065655",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 285,
+   "type": "message",
+   "date": "2026-10-27T11:49:27",
+   "date_unixtime": "1793072967",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 286,
+   "type": "message",
+   "date": "2026-10-27T14:23:18",
+   "date_unixtime": "1793082198",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 287,
+   "type": "message",
+   "date": "2026-10-27T19:39:47",
+   "date_unixtime": "1793101187",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "купи хлеб по дороге домой"
+  },
+  {
+   "id": 288,
+   "type": "message",
+   "date": "2026-10-27T21:17:48",
+   "date_unixtime": "1793107068",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "смотри какой фильм нашла 🔥"
+  },
+  {
+   "id": 289,
+   "type": "message",
+   "date": "2026-10-27T22:48:17",
+   "date_unixtime": "1793112497",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "отличная идея, давай сделаем 🔥"
+  },
+  {
+   "id": 290,
+   "type": "message",
+   "date": "2026-10-27T23:57:09",
+   "date_unixtime": "1793116629",
+   "from": "Аня",
+   "from_id": "user1001",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 291,
+   "type": "message",
+   "date": "2026-10-28T08:02:20",
+   "date_unixtime": "1793145740",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "не забудь про встречу завтра ❤️"
+  },
+  {
+   "id": 292,
+   "type": "message",
+   "date": "2026-10-28T12:39:36",
+   "date_unixtime": "1793162376",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "👍",
+   "text": ""
+  },
+  {
+   "id": 293,
+   "type": "message",
+   "date": "2026-10-28T12:47:55",
+   "date_unixtime": "1793162875",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "не забудь про встречу завтра"
+  },
+  {
+   "id": 294,
+   "type": "message",
+   "date": "2026-10-28T15:49:51",
+   "date_unixtime": "1793173791",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 295,
+   "type": "message",
+   "date": "2026-10-29T15:28:07",
+   "date_unixtime": "1793258887",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "завтра экзамен, надо готовиться 😂"
+  },
+  {
+   "id": 296,
+   "type": "message",
+   "date": "2026-10-29T18:53:10",
+   "date_unixtime": "1793271190",
+   "from": "Борис",
+   "from_id": "user1002",
+   "text": "давай встретимся вечером"
+  },
+  {
+   "id": 297,
+   "type": "message",
+   "date": "2026-10-29T22:47:31",
+   "date_unixtime": "1793285251",
+   "from": "Вика",
+   "from_id": "user1003",
+   "text": "всё нормально, работаю над проектом"
+  },
+  {
+   "id": 298,
+   "type": "message",
+   "date": "2026-10-30T09:17:56",
+   "date_unixtime": "1793323076",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": [
+    "глянь ",
+    {
+     "type": "link",
+     "text": "https://example.com/article"
+    },
+    " там ",
+    {
+     "type": "bold",
+     "text": "очень интересно"
+    }
+   ]
+  },
+  {
+   "id": 299,
+   "type": "message",
+   "date": "2026-10-30T10:55:10",
+   "date_unixtime": "1793328910",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  },
+  {
+   "id": 300,
+   "type": "message",
+   "date": "2026-10-30T18:36:43",
+   "date_unixtime": "1793356603",
+   "from": "Борис",
+   "from_id": "user1002",
+   "media_type": "sticker",
+   "sticker_emoji": "😎",
+   "text": ""
+  },
+  {
+   "id": 301,
+   "type": "message",
+   "date": "2026-10-30T23:44:35",
+   "date_unixtime": "1793375075",
+   "from": "Аня",
+   "from_id": "user1001",
+   "text": "ахаха это лучшее что я видел"
+  }
+ ]
+}

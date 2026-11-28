@@ -1,0 +1,13 @@
+# Реальные экспорты переписок — никогда не коммитим
+data/*
+!data/.gitkeep
+
+# Результаты анализа (по реальным данным)
+reports/*
+!reports/.gitkeep
+
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
