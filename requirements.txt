@@ -2,3 +2,7 @@ pandas>=2.0
 matplotlib>=3.7
 emoji>=2.8
 pytest>=7.0
+# NLP: сегментация и NER — Natasha, леммы — pymorphy3
+# (MorphVocab из Natasha тянет pymorphy2, который не работает на Python 3.11+)
+natasha>=1.6
+pymorphy3>=2.0

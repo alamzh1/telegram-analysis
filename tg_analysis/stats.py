@@ -115,7 +115,7 @@ def tokenize(text: str, stopwords: set[str]) -> list[str]:
       4. выкидываем короткие слова и стоп-слова.
 
     Лемматизации нет: «проект» и «проекта» считаются разными словами.
-    Это сознательное упрощение MVP.
+    Это сознательное упрощение: лемматизированная версия — в nlp.py.
     """
     text = URL_RE.sub(" ", text.lower().replace("ё", "е"))
     return [w for w in WORD_RE.findall(text) if len(w) >= MIN_WORD_LEN and w not in stopwords]

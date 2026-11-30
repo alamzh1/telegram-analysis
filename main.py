@@ -5,7 +5,10 @@
   2. загружает чат (load.py);
   3. считает статистику (stats.py);
   4. сохраняет CSV и графики (plots.py);
-  5. печатает короткую сводку.
+  5. (если не указан --no-nlp) лемматизирует текст (nlp.py) и сравнивает
+     словарь авторов (compare.py) — в двух вариантах: с именами
+     собственными и без них;
+  6. печатает короткую сводку.
 
 Пример:
     python main.py examples/sample_chat.json --out reports/
@@ -14,6 +17,7 @@
 import argparse
 from pathlib import Path
 
+from tg_analysis.compare import baseline_overlap, tfidf_similarity, tfidf_top, top_lemmas
 from tg_analysis.load import load_chat
 from tg_analysis.plots import plot_hours, plot_words
 from tg_analysis.stats import author_stats, hourly_activity, top_emoji, top_words, weekday_activity
@@ -33,6 +37,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out", default="reports", help="папка для CSV и PNG (по умолчанию reports/)")
     parser.add_argument("--chat", default=None,
                         help="номер или название чата, если в файле их несколько (полный экспорт аккаунта)")
+    parser.add_argument("--no-nlp", action="store_true",
+                        help="не делать лемматизацию, baseline и TF-IDF (быстрее, без Natasha)")
+    parser.add_argument("--top-n", type=int, default=50,
+                        help="сколько частых слов автора брать для baseline (по умолчанию 50)")
+    parser.add_argument("--min-words", type=int, default=30,
+                        help="не сравнивать авторов, у которых меньше стольких слов (по умолчанию 30)")
     return parser.parse_args()
 
 
@@ -78,7 +88,69 @@ def main() -> None:
     print(f"\nСамый активный час: {busiest}:00")
     print("Топ-5 слов:", ", ".join(words["word"].head(5)))
     print("Топ-5 эмодзи:", " ".join(emojis["emoji"].head(5)))
+
+    if not args.no_nlp:
+        run_nlp(df, out / "nlp", args.top_n, args.min_words)
     print(f"\nФайлы сохранены в {out}/")
+
+
+# Два варианта данных: подпапка в reports/nlp и колонка с токенами.
+VARIANTS = [("with_names", "lemmas"), ("no_names", "lemmas_no_names")]
+
+
+def run_nlp(df, out: Path, top_n: int, min_words: int) -> None:
+    """Лемматизация + baseline + TF-IDF, каждый расчёт — для обоих вариантов.
+
+    Результат:
+        nlp/tokens.csv           — каждое сообщение: леммы с именами, без имён, найденные имена;
+        nlp/names.csv            — какие имена собственные нашлись и сколько раз;
+        nlp/<вариант>/words.csv, words.png — топ лемм;
+        nlp/<вариант>/baseline.csv   — пересечение топ-N слов пар авторов (Жаккар);
+        nlp/<вариант>/tfidf.csv      — характерные слова каждого автора;
+        nlp/<вариант>/similarity.csv — косинусная близость авторов по TF-IDF.
+    """
+    # Импорт здесь, а не наверху: без --no-nlp Natasha не нужна вовсе.
+    from tg_analysis.nlp import add_lemmas
+
+    print("\nЛемматизация (Natasha + pymorphy3)...")
+    df = add_lemmas(df)
+    out.mkdir(parents=True, exist_ok=True)
+
+    # Сохраняем сами данные в обоих видах — пробелом-разделителем, чтобы CSV читался глазами.
+    tokens = df[["date", "author", "text"]].copy()
+    for col in ("lemmas", "lemmas_no_names", "names"):
+        tokens[col] = df[col].str.join(" ")
+    tokens.to_csv(out / "tokens.csv", index=False, encoding="utf-8")
+
+    names = top_lemmas(df, "names", n=None)
+    names.to_csv(out / "names.csv", index=False, encoding="utf-8")
+
+    for variant, column in VARIANTS:
+        folder = out / variant
+        folder.mkdir(exist_ok=True)
+        words = top_lemmas(df, column)
+        baseline = baseline_overlap(df, column, n=top_n, min_words=min_words)
+        tfidf = tfidf_top(df, column, min_words=min_words)
+        similarity = tfidf_similarity(df, column, min_words=min_words)
+        for name, table in [("words", words), ("baseline", baseline),
+                            ("tfidf", tfidf), ("similarity", similarity)]:
+            table.to_csv(folder / f"{name}.csv", index=False, encoding="utf-8")
+        if not words.empty:
+            plot_words(words, folder / "words.png")
+
+        print(f"\n[{variant}] топ-5 лемм: {', '.join(words['word'].head(5))}")
+        for row in baseline.head(3).itertuples():
+            cos = similarity.loc[(similarity.author_a == row.author_a)
+                                 & (similarity.author_b == row.author_b), "cosine"].item()
+            print(f"  {row.author_a} ↔ {row.author_b}: baseline Жаккар={row.jaccard} "
+                  f"({row.common} общих из топ-{top_n}), TF-IDF косинус={cos}")
+        # В консоль — только 5 самых активных авторов; все остальные есть в tfidf.csv.
+        for author in df["author"].value_counts().index[:5]:
+            best = tfidf.loc[tfidf.author == author, "word"].head(5)
+            if not best.empty:
+                print(f"  {author} — характерные: {', '.join(best)}")
+    print(f"\nИмён собственных найдено: {names['count'].sum()}, топ: "
+          f"{', '.join(names['word'].head(8))}")
 
 
 # Этот блок выполняется, только если файл запущен напрямую
