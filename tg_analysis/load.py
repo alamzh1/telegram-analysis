@@ -13,7 +13,8 @@ import pandas as pd
 
 # Колонки итоговой таблицы. Задаём их явно, чтобы даже пустой чат
 # давал DataFrame с правильными колонками (а не совсем пустой).
-COLUMNS = ["date", "author", "author_id", "text", "is_forwarded", "media_type", "sticker_emoji"]
+COLUMNS = ["id", "date", "author", "author_id", "text", "is_forwarded", "media_type",
+           "sticker_emoji", "reply_to"]
 
 
 def flatten_text(text) -> str:
@@ -85,6 +86,7 @@ def messages_to_frame(messages: list[dict]) -> pd.DataFrame:
 
         rows.append(
             {
+                "id": msg.get("id"),
                 "date": msg.get("date"),
                 # Имя может отсутствовать (например, удалённый аккаунт),
                 # тогда берём id, а если нет и его — "unknown".
@@ -98,6 +100,8 @@ def messages_to_frame(messages: list[dict]) -> pd.DataFrame:
                 "media_type": msg.get("media_type"),
                 # У стикеров Telegram сохраняет «свой» эмодзи.
                 "sticker_emoji": msg.get("sticker_emoji"),
+                # id сообщения, на которое это — ответ (кнопка «Ответить»).
+                "reply_to": msg.get("reply_to_message_id"),
             }
         )
 
@@ -105,7 +109,11 @@ def messages_to_frame(messages: list[dict]) -> pd.DataFrame:
     # Строку "2025-03-01T21:14:05" превращаем в datetime,
     # чтобы потом можно было брать .dt.hour, .dt.day_of_week и т. д.
     df["date"] = pd.to_datetime(df["date"])
-    return df
+    # Int64 (с большой буквы) — целые числа, допускающие пропуски:
+    # у большинства сообщений reply_to пустой.
+    df["reply_to"] = df["reply_to"].astype("Int64")
+    # Сортируем по времени: интервалы между сообщениями считаются по порядку.
+    return df.sort_values("date", kind="stable").reset_index(drop=True)
 
 
 def list_chats(data: dict) -> list[dict]:
@@ -162,6 +170,21 @@ def pick_chat(chats: list[dict], chat: str | None = None) -> dict:
     raise ValueError(f"Чат «{chat}» не найден. Есть такие:\n{listing}")
 
 
+def read_export(source: str | Path | bytes) -> dict:
+    """Читает экспорт из файла (путь) или из байтов (загрузка через веб-интерфейс)."""
+    if isinstance(source, bytes):
+        return json.loads(source.decode("utf-8"))
+    # encoding="utf-8" обязателен: в чате кириллица и эмодзи.
+    with open(source, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def chat_titles(chats: list[dict]) -> list[str]:
+    """Подписи чатов для выпадающего списка: «Название — N сообщений»."""
+    return [f"{c.get('name') or '(без названия)'} — {len(c.get('messages', []))} сообщ."
+            for c in chats]
+
+
 def load_chat(path: str | Path, chat: str | None = None) -> pd.DataFrame:
     """Читает файл result.json и возвращает DataFrame сообщений.
 
@@ -175,9 +198,7 @@ def load_chat(path: str | Path, chat: str | None = None) -> pd.DataFrame:
     Returns:
         DataFrame сообщений (см. messages_to_frame).
     """
-    # encoding="utf-8" обязателен: в чате кириллица и эмодзи.
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    data = read_export(path)
     selected = pick_chat(list_chats(data), chat)
     # Сами сообщения лежат в ключе "messages"; остальное
     # (название чата, id) для анализа не нужно.
