@@ -1,90 +1,253 @@
+"""Офлайн-тесты бота: Telegram подменён фейковыми объектами."""
+
 import asyncio
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
-import bot
+from telegram import ForceReply
+from telegram.constants import ChatMemberStatus
+
+from qbot import reminders, settings
+from qbot.common import is_quiet, message_link, parse_quiet
+from qbot.store import Store
+
+CHAT = -1001234567890
 
 
-def fake_message(chat_id, msg_id, minutes_ago, user_id, name, text, reply_to=None):
-    user = SimpleNamespace(id=user_id, full_name=name, is_bot=False)
-    reply = SimpleNamespace(message_id=reply_to, forum_topic_created=None) if reply_to else None
-    return SimpleNamespace(
-        chat_id=chat_id, message_id=msg_id, message_thread_id=None, is_topic_message=False,
-        date=datetime.now(timezone.utc) - timedelta(minutes=minutes_ago), from_user=user,
-        text=text, caption=None, reply_to_message=reply, forward_origin=None,
-        chat=SimpleNamespace(title="Тест", username=None))
+class FakeUser(SimpleNamespace):
+    def mention_html(self):
+        return f'<a href="tg://user?id={self.id}">{self.full_name}</a>'
+
+
+def user(uid, name):
+    return FakeUser(id=uid, full_name=name, is_bot=False)
 
 
 class FakeBot:
-    def __init__(self):
-        self.sent = []
+    username = "testbot"
 
-    async def send_message(self, chat_id, text, **kwargs):
-        self.sent.append((chat_id, text, kwargs))
+    def __init__(self, admins=()):
+        self.sent, self.edited, self.deleted = [], [], []
+        self.admins = set(admins)
+        self._next = 1000
+
+    async def send_message(self, chat_id, text, **kw):
+        self._next += 1
+        self.sent.append(SimpleNamespace(chat_id=chat_id, text=text, kw=kw, message_id=self._next))
+        return self.sent[-1]
+
+    async def edit_message_text(self, text, chat_id=None, message_id=None, **kw):
+        self.edited.append(SimpleNamespace(text=text, message_id=message_id, kw=kw))
+
+    async def delete_message(self, chat_id, message_id):
+        self.deleted.append(message_id)
+
+    async def get_chat_member(self, chat_id, user_id):
+        status = ChatMemberStatus.ADMINISTRATOR if user_id in self.admins else ChatMemberStatus.MEMBER
+        return SimpleNamespace(status=status)
 
 
-def make_context(store, remind_hours=3):
-    app = SimpleNamespace(bot_data={"store": store, "remind_hours": remind_hours, "quiet": None})
-    return SimpleNamespace(application=app, bot=FakeBot(), bot_data=app.bot_data)
+def msg(msg_id, minutes_ago, who, text, reply_to=None, chat=CHAT):
+    async def delete():
+        msg.deleted.append(msg_id)
+    reply = SimpleNamespace(message_id=reply_to, forum_topic_created=None) if reply_to else None
+    return SimpleNamespace(
+        chat_id=chat, message_id=msg_id, message_thread_id=None, is_topic_message=False,
+        date=datetime.now(timezone.utc) - timedelta(minutes=minutes_ago), from_user=who,
+        text=text, caption=None, reply_to_message=reply, forward_origin=None,
+        chat=SimpleNamespace(title="Тест", username=None), delete=delete)
 
 
-def test_reminder_flow(tmp_path):
-    store = bot.Store(tmp_path / "t.sqlite")
-    chat = -1001234567890
-    for m in [
-        fake_message(chat, 1, 300, 1, "Аня", "Кто-нибудь знает, где взять пропуск?"),
-        fake_message(chat, 2, 290, 2, "Боря", "в деканате"),               # ответ → не напоминать
-        fake_message(chat, 3, 250, 3, "Вика", "У кого есть зарядка для макбука?"),
-        fake_message(chat, 4, 60, 1, "Аня", "Где завтра встречаемся?"),     # ещё рано
-    ]:
+msg.deleted = []
+
+ANYA, BORYA, VIKA = user(1, "Аня"), user(2, "Боря"), user(3, "Вика")
+
+
+def context(store, bot=None, args=None):
+    return SimpleNamespace(bot=bot or FakeBot(), bot_data={"store": store}, args=args or [])
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+def check(store, bot, hour=12):
+    for s in store.active_chats():
+        run(reminders.check_chat(bot, store, s, datetime.now(timezone.utc), hour))
+
+
+def test_reminder_sent_once_with_buttons(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    for m in [msg(1, 300, ANYA, "Кто-нибудь знает, где взять пропуск?"),
+              msg(2, 290, BORYA, "в деканате"),                          # ответ → не напоминать
+              msg(3, 250, VIKA, "У кого есть зарядка для макбука?"),
+              msg(4, 60, ANYA, "Где завтра встречаемся?")]:              # ещё рано
         store.save_message(m)
-
-    ctx = make_context(store)
-    asyncio.run(bot.check_all(ctx))
-    assert len(ctx.bot.sent) == 1
-    _, text, kw = ctx.bot.sent[0]
-    assert kw["reply_to_message_id"] == 3 and "4 ч" in text
-
-    # повторно о том же вопросе не напоминаем
-    ctx2 = make_context(store)
-    asyncio.run(bot.check_all(ctx2))
-    assert ctx2.bot.sent == []
+    bot = FakeBot()
+    check(store, bot)
+    assert len(bot.sent) == 1
+    r = bot.sent[0]
+    assert r.kw["reply_to_message_id"] == 3 and "4 ч" in r.text
+    buttons = [b.callback_data for b in r.kw["reply_markup"].inline_keyboard[0]]
+    assert buttons == ["ans:3", "done:3"]
+    check(store, bot)
+    assert len(bot.sent) == 1                                             # повторно не напоминаем
 
 
-def test_closed_and_disabled(tmp_path):
-    store = bot.Store(tmp_path / "t.sqlite")
-    chat = -100555
-    store.save_message(fake_message(chat, 1, 300, 1, "Аня", "Кто идёт на матч в субботу?"))
-    store.save_message(fake_message(chat, 2, 280, 2, "Боря", "Где купить билеты на матч?"))
-    store.flag(chat, [1], "closed")
-    ctx = make_context(store)
-    asyncio.run(bot.check_all(ctx))
-    assert ctx.bot.sent[0][2]["reply_to_message_id"] == 2
-
-    store.set_remind(chat, 0)
-    store.save_message(fake_message(chat, 3, 280, 3, "Вика", "Во сколько начало матча?"))
-    ctx = make_context(store)
-    asyncio.run(bot.check_all(ctx))
-    assert ctx.bot.sent == []
+def test_quiet_hours_and_disabled(tmp_path):
+    store = Store(tmp_path / "t.sqlite", default_quiet="23-9")
+    store.save_message(msg(1, 300, ANYA, "Кто идёт на матч в субботу?"))
+    bot = FakeBot()
+    check(store, bot, hour=2)
+    assert bot.sent == []
+    store.set(CHAT, "remind_hours", 0)
+    check(store, bot, hour=12)
+    assert bot.sent == []
+    store.set(CHAT, "remind_hours", 3)
+    check(store, bot, hour=12)
+    assert len(bot.sent) == 1
 
 
-def test_several_questions_in_one_message(tmp_path):
-    store = bot.Store(tmp_path / "t.sqlite")
-    chat = -1009
-    store.save_message(fake_message(chat, 1, 300, 1, "Аня", "Кто идёт на матч в субботу?"))
-    store.save_message(fake_message(chat, 2, 280, 2, "Боря", "Где купить билеты на матч?"))
-    ctx = make_context(store)
-    asyncio.run(bot.check_all(ctx))
-    (_, text, kw), = ctx.bot.sent
-    assert "https://t.me/c/9/1" in text and "https://t.me/c/9/2" in text
-    assert len(kw["reply_markup"].inline_keyboard) == 2
+def test_answer_from_reminder(tmp_path):
+    msg.deleted.clear()
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?"))
+    bot = FakeBot()
+    check(store, bot)
+    reminder_id = bot.sent[0].message_id
+
+    # Вика жмёт «✍️ Ответить» → приглашение с полем ввода только для неё
+    answers = []
+    cq = SimpleNamespace(data="ans:1", from_user=VIKA, message=SimpleNamespace(chat_id=CHAT),
+                         answer=lambda *a, **k: _async(answers.append(a)))
+    run(reminders.on_answer_button(SimpleNamespace(callback_query=cq), context(store, bot)))
+    prompt = bot.sent[-1]
+    assert isinstance(prompt.kw["reply_markup"], ForceReply) and prompt.kw["reply_markup"].selective
+    assert "Вика" in prompt.text
+
+    # Вика отвечает реплаем на приглашение
+    answer = msg(2, 0, VIKA, "В кассе стадиона, с 10 утра", reply_to=prompt.message_id)
+    store.save_message(answer)
+    update = SimpleNamespace(effective_message=answer, message=answer)
+    assert run(reminders.relay_answer(update, context(store, bot)))
+
+    relay = bot.sent[-1]
+    assert relay.kw["reply_to_message_id"] == 1 and "В кассе стадиона" in relay.text
+    assert prompt.message_id in bot.deleted and 2 in msg.deleted
+    edit = bot.edited[-1]
+    assert edit.message_id == reminder_id and "Ответ от Вика" in edit.text
+    assert edit.kw["reply_markup"] is None
+
+    # в статистике ответ засчитан Вике
+    q = reminders.chat_questions(store, CHAT, datetime.now(timezone.utc) - timedelta(days=1))
+    assert q.loc[0, "answered_by"] == "Вика"
+
+
+def test_reply_directly_to_reminder_counts(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?"))
+    bot = FakeBot()
+    check(store, bot)
+    answer = msg(2, 0, BORYA, "на сайте клуба", reply_to=bot.sent[0].message_id)
+    store.save_message(answer)
+    assert run(reminders.relay_answer(SimpleNamespace(effective_message=answer, message=answer),
+                                      context(store, bot)))
+    assert bot.sent[-1].kw["reply_to_message_id"] == 1
+
+
+def test_asker_cannot_answer_own_question(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?"))
+    bot = FakeBot()
+    check(store, bot)
+    answers = []
+    cq = SimpleNamespace(data="ans:1", from_user=ANYA, message=SimpleNamespace(chat_id=CHAT),
+                         answer=lambda *a, **k: _async(answers.append(a)))
+    run(reminders.on_answer_button(SimpleNamespace(callback_query=cq), context(store, bot)))
+    assert len(bot.sent) == 1 and "ваш вопрос" in answers[0][0]
+
+
+def test_reminder_updates_when_answered_normally(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Кто идёт на матч в субботу?"))
+    store.save_message(msg(2, 280, BORYA, "Где купить билеты на матч?"))
+    bot = FakeBot()
+    check(store, bot)
+    assert len(bot.sent[0].kw["reply_markup"].inline_keyboard) == 2
+    # Вика ответила Боре обычным реплаем на его вопрос
+    store.save_message(msg(3, 1, VIKA, "на сайте", reply_to=2))
+    check(store, bot)
+    edit = bot.edited[-1]
+    assert "№2 — ответ от Вика" in edit.text
+    rows = edit.kw["reply_markup"].inline_keyboard
+    assert len(rows) == 1 and rows[0][0].callback_data == "ans:1"
+
+
+def test_done_button_only_author_or_admin(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?"))
+    bot = FakeBot(admins={99})
+    check(store, bot)
+    answers = []
+
+    def press(who):
+        cq = SimpleNamespace(data="done:1", from_user=who, message=SimpleNamespace(chat_id=CHAT),
+                             answer=lambda *a, **k: _async(answers.append(a)))
+        run(reminders.on_done_button(SimpleNamespace(callback_query=cq), context(store, bot)))
+
+    press(BORYA)
+    assert 1 not in store.flagged(CHAT, "closed")
+    press(ANYA)
+    assert 1 in store.flagged(CHAT, "closed") and "Решено" in bot.edited[-1].text
+
+
+def test_settings_menu(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.register_chat(CHAT, "Футбол", None)
+    bot = FakeBot(admins={1})
+    edits = []
+
+    def press(data, who=ANYA):
+        async def edit(text, **kw):
+            edits.append((text, kw))
+        cq = SimpleNamespace(data=data, from_user=who, edit_message_text=edit,
+                             answer=lambda *a, **k: _async(None))
+        run(settings.on_menu(SimpleNamespace(callback_query=cq), context(store, bot)))
+
+    press(f"m:c:{CHAT}")
+    assert "Футбол" in edits[-1][0] and "3 ч" in edits[-1][0]
+    press(f"m:rs:{CHAT}:1")
+    press(f"m:qs:{CHAT}:off")
+    press(f"m:d:{CHAT}")
+    s = store.settings(CHAT)
+    assert (s.remind_hours, s.quiet, s.digest) == (1, None, False)
+    assert "1 ч" in edits[-1][0]
+
+    n = len(edits)
+    press(f"m:rs:{CHAT}:6", who=BORYA)                                    # не админ
+    assert len(edits) == n and store.settings(CHAT).remind_hours == 1
+
+
+def test_old_database_is_migrated(tmp_path):
+    import sqlite3
+    db = sqlite3.connect(tmp_path / "old.sqlite")
+    db.execute("CREATE TABLE chats (chat_id INTEGER PRIMARY KEY, title TEXT, username TEXT, remind_hours REAL)")
+    db.execute("INSERT INTO chats VALUES (?, 'Старая', NULL, NULL)", (CHAT,))
+    db.commit()
+    store = Store(tmp_path / "old.sqlite")
+    s = store.active_chats()[0]
+    assert s.title == "Старая" and s.remind_hours == 3 and s.digest
 
 
 def test_helpers():
-    assert bot.is_quiet(23, (23, 9)) and bot.is_quiet(3, (23, 9)) and not bot.is_quiet(12, (23, 9))
-    assert bot.is_quiet(14, (13, 15)) and not bot.is_quiet(15, (13, 15))
-    assert not bot.is_quiet(3, None)
-    assert bot.parse_quiet("off") is None and bot.parse_quiet("22-8") == (22, 8)
-    assert bot.message_link(-1001234, None, 5) == "https://t.me/c/1234/5"
-    assert bot.message_link(-1001234, "mygroup", 5) == "https://t.me/mygroup/5"
-    assert bot.message_link(-555, None, 5) is None
+    assert is_quiet(23, (23, 9)) and is_quiet(3, (23, 9)) and not is_quiet(12, (23, 9))
+    assert is_quiet(14, (13, 15)) and not is_quiet(15, (13, 15))
+    assert not is_quiet(3, None)
+    assert parse_quiet("off") is None and parse_quiet("22-8") == (22, 8)
+    assert message_link(-1001234, None, 5) == "https://t.me/c/1234/5"
+    assert message_link(-1001234, "mygroup", 5) == "https://t.me/mygroup/5"
+    assert message_link(-555, None, 5) is None
+
+
+async def _async(value):
+    return value
