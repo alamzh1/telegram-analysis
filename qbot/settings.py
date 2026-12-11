@@ -29,6 +29,7 @@ from .store import Store
 
 REMIND_OPTIONS = [0.25, 1, 2, 3, 6, 12]
 QUIET_OPTIONS = ["off", "22-8", "23-9", "0-8"]
+REMIND_VALUES = {f"{h:g}": float(h) for h in [0, *REMIND_OPTIONS]}
 
 INTRO = ("Я слежу, чтобы вопросы в группе не терялись: если на вопрос никто не ответил, "
          "напоминаю о нём, и ответить можно прямо из напоминания.")
@@ -100,7 +101,7 @@ async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user = update.effective_user
     store: Store = context.bot_data["store"]
     arg = context.args[0] if context.args else ""
-    if arg.startswith("cfg_"):
+    if arg.startswith("cfg_") and arg[4:].lstrip("-").isdigit():
         chat_id = int(arg[4:])
         s = store.settings(chat_id)
         if s and await is_admin(context.bot, chat_id, user.id):
@@ -117,7 +118,7 @@ async def on_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     cq = update.callback_query
     store: Store = context.bot_data["store"]
     parts = cq.data.split(":")
-    action = parts[1]
+    action = parts[1] if len(parts) > 1 else ""
 
     if action == "list":
         text, kb = await groups_list(context, cq.from_user.id)
@@ -125,6 +126,9 @@ async def on_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await cq.answer()
         return
 
+    if len(parts) < 3 or not parts[2].lstrip("-").isdigit():
+        await cq.answer()
+        return
     chat_id = int(parts[2])
     s = store.settings(chat_id)
     if s is None or not await is_admin(context.bot, chat_id, cq.from_user.id):
@@ -132,11 +136,13 @@ async def on_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
 
     toast = None
-    if action == "rs":
-        store.set(chat_id, "remind_hours", float(parts[3]))
+    value = parts[3] if len(parts) > 3 else None
+    # Значения сверяем со списком: callback_data присылает клиент, ему нельзя доверять.
+    if action == "rs" and value in REMIND_VALUES:
+        store.set(chat_id, "remind_hours", REMIND_VALUES[value])
         toast, action = "Сохранено", "c"
-    elif action == "qs":
-        store.set(chat_id, "quiet", parts[3])
+    elif action == "qs" and value in QUIET_OPTIONS:
+        store.set(chat_id, "quiet", value)
         toast, action = "Сохранено", "c"
     elif action == "d":
         store.set(chat_id, "digest", int(not s.digest))

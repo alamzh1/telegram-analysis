@@ -8,10 +8,11 @@ from pathlib import Path
 from telegram import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats,
                       InlineKeyboardButton, InlineKeyboardMarkup, Update)
 from telegram.constants import ChatMemberStatus, ParseMode
+from telegram.error import NetworkError, TimedOut
 from telegram.ext import (Application, CallbackQueryHandler, ChatMemberHandler, CommandHandler,
                           ContextTypes, MessageHandler, filters)
 
-from tg_analysis.questions import open_questions
+from tg_analysis.questions import is_question, open_questions
 
 from .common import LOOKBACK_DAYS, fmt_hours, is_admin, now_utc, question_line, stats_text
 from .reminders import (chat_questions, check_all, on_answer_button, on_done_button, refresh_reminders,
@@ -50,6 +51,22 @@ async def on_message(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     context.bot_data["store"].save_message(m)
     if update.message:  # не правка
         await relay_answer(update, context)
+
+
+async def on_migrate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Группа стала супергруппой: переносим настройки на новый id."""
+    m = update.effective_message
+    if m.migrate_to_chat_id:
+        log.info("Чат %s стал супергруппой %s", m.chat_id, m.migrate_to_chat_id)
+        context.bot_data["store"].migrate_chat(m.chat_id, m.migrate_to_chat_id)
+
+
+async def on_error(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Обрывы сети (Mac уснул, Wi-Fi пропал) — нормальная ситуация: одна строка в лог, без трейсбека."""
+    if isinstance(context.error, (NetworkError, TimedOut)):
+        log.warning("Сеть: %s", context.error.__class__.__name__)
+        return
+    log.error("Ошибка при обработке обновления", exc_info=context.error)
 
 
 async def on_my_member(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -124,7 +141,10 @@ async def cmd_done(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     target = m.reply_to_message
     qid = store.question_for(m.chat_id, target.message_id) or target.message_id
     q = store.message(m.chat_id, qid)
-    author_id = q["author_id"] if q else (target.from_user.id if target.from_user else None)
+    if q is None or not is_question(q["text"]):
+        await m.reply_text("Это сообщение не похоже на вопрос (или оно старше 8 дней).")
+        return
+    author_id = q["author_id"]
     if author_id != m.from_user.id and not await is_admin(context.bot, m.chat_id, m.from_user.id):
         await m.reply_text("Закрыть вопрос может его автор или админ.")
         return
@@ -180,7 +200,10 @@ def build_app(token: str, store: Store) -> Application:
     app.add_handler(CallbackQueryHandler(on_answer_button, pattern=r"^ans:\d+$"))
     app.add_handler(CallbackQueryHandler(on_done_button, pattern=r"^done:\d+$"))
     app.add_handler(CallbackQueryHandler(on_menu, pattern=r"^m:"))
-    app.add_handler(MessageHandler(groups & ~filters.COMMAND & (filters.TEXT | filters.CAPTION), on_message))
+    app.add_handler(MessageHandler(filters.StatusUpdate.MIGRATE, on_migrate))
+    # Все обычные сообщения, включая голосовые, фото и стикеры: ими тоже отвечают.
+    app.add_handler(MessageHandler(groups & ~filters.COMMAND & ~filters.StatusUpdate.ALL, on_message))
+    app.add_error_handler(on_error)
 
     app.job_queue.run_repeating(check_all, interval=CHECK_EVERY_MIN * 60, first=20)
     app.job_queue.run_repeating(cleanup, interval=6 * 3600, first=60)

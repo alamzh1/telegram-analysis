@@ -42,17 +42,22 @@ class FakeBot:
     async def delete_message(self, chat_id, message_id):
         self.deleted.append(message_id)
 
+    async def copy_message(self, chat_id, from_chat_id, message_id, **kw):
+        self.copied = getattr(self, "copied", []) + [(message_id, kw)]
+        self._next += 1
+        return SimpleNamespace(message_id=self._next)
+
     async def get_chat_member(self, chat_id, user_id):
         status = ChatMemberStatus.ADMINISTRATOR if user_id in self.admins else ChatMemberStatus.MEMBER
         return SimpleNamespace(status=status)
 
 
-def msg(msg_id, minutes_ago, who, text, reply_to=None, chat=CHAT):
+def msg(msg_id, minutes_ago, who, text, reply_to=None, chat=CHAT, thread=None):
     async def delete():
         msg.deleted.append(msg_id)
     reply = SimpleNamespace(message_id=reply_to, forum_topic_created=None) if reply_to else None
     return SimpleNamespace(
-        chat_id=chat, message_id=msg_id, message_thread_id=None, is_topic_message=False,
+        chat_id=chat, message_id=msg_id, message_thread_id=thread, is_topic_message=thread is not None,
         date=datetime.now(timezone.utc) - timedelta(minutes=minutes_ago), from_user=who,
         text=text, caption=None, reply_to_message=reply, forward_origin=None,
         chat=SimpleNamespace(title="Тест", username=None), delete=delete)
@@ -247,6 +252,95 @@ def test_helpers():
     assert message_link(-1001234, None, 5) == "https://t.me/c/1234/5"
     assert message_link(-1001234, "mygroup", 5) == "https://t.me/mygroup/5"
     assert message_link(-555, None, 5) is None
+
+
+def test_rate_limit_between_reminders(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Кто идёт на матч в субботу?"))
+    bot = FakeBot()
+    check(store, bot)
+    store.save_message(msg(2, 200, BORYA, "Где купить билеты на матч?"))
+    check(store, bot)                                   # прошло меньше часа — молчим
+    assert len(bot.sent) == 1
+    store.set(CHAT, "last_reminder", datetime.now(timezone.utc) - timedelta(hours=2))
+    check(store, bot)
+    assert len(bot.sent) == 2 and bot.sent[1].kw["reply_to_message_id"] == 2
+
+
+def test_forbidden_and_migrated(tmp_path):
+    from telegram.error import ChatMigrated, Forbidden
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Кто идёт на матч в субботу?"))
+    store.set(CHAT, "remind_hours", 1)
+
+    class Failing(FakeBot):
+        def __init__(self, error):
+            super().__init__()
+            self.error = error
+
+        async def send_message(self, chat_id, text, **kw):
+            raise self.error
+
+    run(reminders.check_all(context(store, Failing(ChatMigrated(-100777)))))
+    assert store.settings(CHAT) is None
+    assert store.settings(-100777).remind_hours == 1    # настройки переехали
+
+    store.save_message(msg(5, 300, ANYA, "Где купить билеты на матч?", chat=-100777))
+    run(reminders.check_all(context(store, Failing(Forbidden("kicked")))))
+    assert store.active_chats() == []
+
+
+def test_voice_answer_is_copied(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?"))
+    bot = FakeBot()
+    check(store, bot)
+    voice = msg(2, 0, BORYA, None, reply_to=bot.sent[0].message_id)
+    store.save_message(voice)
+    assert run(reminders.relay_answer(SimpleNamespace(effective_message=voice, message=voice),
+                                      context(store, bot)))
+    head = bot.sent[-1]
+    assert head.kw["reply_to_message_id"] == 1
+    assert bot.copied[0][0] == 2 and bot.copied[0][1]["reply_to_message_id"] == head.message_id
+
+
+def test_prompt_not_duplicated_and_expires(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?"))
+    bot = FakeBot()
+    check(store, bot)
+    cq = SimpleNamespace(data="ans:1", from_user=VIKA, message=SimpleNamespace(chat_id=CHAT),
+                         answer=lambda *a, **k: _async(None))
+    for _ in range(3):
+        run(reminders.on_answer_button(SimpleNamespace(callback_query=cq), context(store, bot)))
+    assert len(bot.sent) == 2                           # напоминание + одно приглашение
+    prompt_id = bot.sent[-1].message_id
+    run(reminders.expire_prompts(bot, store, datetime.now(timezone.utc) + timedelta(hours=1)))
+    assert prompt_id in bot.deleted and store.question_for(CHAT, prompt_id) is None
+
+
+def test_forum_reminder_goes_to_topic(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Где купить билеты на матч?", thread=42))
+    store.save_message(msg(2, 290, BORYA, "Кто дежурит в среду?", thread=43))
+    bot = FakeBot()
+    check(store, bot)
+    assert sorted(m.kw["message_thread_id"] for m in bot.sent) == [42, 43]
+
+
+def test_forged_menu_values_are_ignored(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.register_chat(CHAT, "Футбол", None)
+    bot = FakeBot(admins={1})
+
+    async def edit(text, **kw):
+        pass
+    for data in (f"m:rs:{CHAT}:nan", f"m:qs:{CHAT}:25-99", "m:rs:abc", "m"):
+        cq = SimpleNamespace(data=data, from_user=ANYA, edit_message_text=edit,
+                             answer=lambda *a, **k: _async(None))
+        run(settings.on_menu(SimpleNamespace(callback_query=cq), context(store, bot)))
+    s = store.settings(CHAT)
+    assert s.remind_hours == 3 and s.quiet == (23, 9)
 
 
 async def _async(value):

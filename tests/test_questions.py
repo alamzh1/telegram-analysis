@@ -131,3 +131,15 @@ def test_empty_open_and_helpers():
     assert q.empty
     assert open_questions(q, pd.Timestamp("2026-01-02")).empty
     assert top_helpers(q).empty
+
+
+def test_namesakes_are_different_people():
+    df = frame([(1, 0, "Саша", "Где ключи от склада?"), (2, 2, "Саша", "в шкафу")])
+    df["author_id"] = ["u1", "u2"]
+    assert find_questions(df).loc[0, "answered_by"] == "Саша"
+
+
+def test_thread_in_result():
+    df = frame([(1, 0, "Аня", "Где ключи от склада?")])
+    df["thread"] = [7]
+    assert find_questions(df).loc[0, "thread"] == 7
