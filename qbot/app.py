@@ -2,7 +2,7 @@
 
 import logging
 import os
-from datetime import datetime, time, timedelta
+from datetime import timedelta
 from pathlib import Path
 
 from telegram import (BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats,
@@ -16,15 +16,14 @@ from tg_analysis.questions import is_question, open_questions
 
 from .common import LOOKBACK_DAYS, fmt_hours, is_admin, now_utc, question_line, stats_text
 from .reminders import (chat_questions, check_all, on_answer_button, on_done_button, refresh_reminders,
-                        relay_answer, weekly_digest)
-from .settings import INTRO, cmd_start, on_menu, settings_link
+                        relay_answer)
+from .settings import INTRO, cmd_start, on_menu, on_private_text, settings_link
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger("qbot")
 
 CHECK_EVERY_MIN = 5
-DIGEST_TIME = time(10, 0)  # понедельник, 10:00 по времени компьютера
 
 GROUP_HELP = (
     INTRO + "\n\n"
@@ -200,6 +199,7 @@ def build_app(token: str, store: Store) -> Application:
     app.add_handler(CallbackQueryHandler(on_answer_button, pattern=r"^ans:\d+$"))
     app.add_handler(CallbackQueryHandler(on_done_button, pattern=r"^done:\d+$"))
     app.add_handler(CallbackQueryHandler(on_menu, pattern=r"^m:"))
+    app.add_handler(MessageHandler(private & filters.TEXT & ~filters.COMMAND, on_private_text))
     app.add_handler(MessageHandler(filters.StatusUpdate.MIGRATE, on_migrate))
     # Все обычные сообщения, включая голосовые, фото и стикеры: ими тоже отвечают.
     app.add_handler(MessageHandler(groups & ~filters.COMMAND & ~filters.StatusUpdate.ALL, on_message))
@@ -207,8 +207,6 @@ def build_app(token: str, store: Store) -> Application:
 
     app.job_queue.run_repeating(check_all, interval=CHECK_EVERY_MIN * 60, first=20)
     app.job_queue.run_repeating(cleanup, interval=6 * 3600, first=60)
-    tz = datetime.now().astimezone().tzinfo
-    app.job_queue.run_daily(weekly_digest, time=DIGEST_TIME.replace(tzinfo=tz), days=(1,))  # 1 = понедельник
     return app
 
 

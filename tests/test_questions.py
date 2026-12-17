@@ -143,3 +143,10 @@ def test_thread_in_result():
     df = frame([(1, 0, "Аня", "Где ключи от склада?")])
     df["thread"] = [7]
     assert find_questions(df).loc[0, "thread"] == 7
+
+
+def test_strict_mode_only_replies():
+    df = frame([(1, 0, "Аня", "Где ключи от склада?"), (2, 0, "Боря", "в шкафу"),
+                (3, 5, "Вика", "Кто дежурит в среду?"), (4, 6, "Боря", "я", 3)])
+    q = find_questions(df, window_minutes=0).set_index("id")
+    assert not q.loc[1, "answered"] and q.loc[3, "answered"]

@@ -2,7 +2,7 @@
 
 import sqlite3
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -20,6 +20,13 @@ MIGRATIONS = {
         "digest": "INTEGER",         # NULL — по умолчанию (вкл), 0/1
         "active": "INTEGER DEFAULT 1",
         "last_reminder": "TEXT",     # когда бот последний раз напоминал (UTC, ISO)
+        "tz_offset": "INTEGER",      # смещение от UTC в минутах; NULL — как на компьютере
+        "window_min": "INTEGER",     # сколько ждать неявного ответа; 0 — только реплай
+        "paused_until": "TEXT",      # UTC, ISO
+        "digest_day": "INTEGER",     # 0 — понедельник … 6 — воскресенье
+        "digest_hour": "INTEGER",
+        "last_digest": "TEXT",       # локальная дата последней сводки
+        "configured": "INTEGER",     # админ уже открывал настройки
     },
     "prompts": {
         "user_id": "INTEGER",        # для приглашений: кого пригласили ответить
@@ -37,6 +44,35 @@ class ChatSettings:
     quiet: tuple[int, int] | None
     digest: bool
     last_reminder: datetime | None = None
+    tz_offset: int = 0               # минуты от UTC
+    window_min: int = 30
+    paused_until: datetime | None = None
+    digest_day: int = 0
+    digest_hour: int = 10
+    last_digest: str | None = None
+    configured: bool = False
+
+    @property
+    def tz(self) -> timezone:
+        return timezone(timedelta(minutes=self.tz_offset))
+
+    def local(self, now: datetime) -> datetime:
+        return now.astimezone(self.tz)
+
+    def paused(self, now: datetime) -> bool:
+        return self.paused_until is not None and now < self.paused_until
+
+
+# Что можно менять через Store.set, и какие из этих полей — пользовательские настройки
+# (их сбрасывает reset и переносит migrate_chat).
+SETTINGS = ("remind_hours", "quiet", "digest", "tz_offset", "window_min", "paused_until",
+            "digest_day", "digest_hour", "configured")
+SERVICE = ("last_reminder", "last_digest")
+
+
+def local_offset_min() -> int:
+    """Смещение часового пояса компьютера, в минутах."""
+    return int(datetime.now().astimezone().utcoffset().total_seconds() // 60)
 
 
 def _iso(dt: datetime) -> str:
@@ -49,6 +85,7 @@ class Store:
         self.db = sqlite3.connect(path)
         self.default_remind = default_remind
         self.default_quiet = default_quiet
+        self.default_tz = local_offset_min()
         self._known: dict[int, tuple] = {}   # chat_id -> (title, username): чтобы не писать на каждое сообщение
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS messages (
@@ -142,10 +179,9 @@ class Store:
         Переносим только настройки; старые сообщения к новому чату не относятся.
         """
         self.db.execute("INSERT INTO chats(chat_id) VALUES (?) ON CONFLICT(chat_id) DO NOTHING", (new_id,))
-        self.db.execute(
-            "UPDATE chats SET (title, username, remind_hours, quiet, digest, active) = "
-            "(SELECT title, username, remind_hours, quiet, digest, 1 FROM chats WHERE chat_id = ?) "
-            "WHERE chat_id = ?", (old_id, new_id))
+        cols = ", ".join(("title", "username") + SETTINGS)
+        self.db.execute(f"UPDATE chats SET ({cols}, active) = "
+                        f"(SELECT {cols}, 1 FROM chats WHERE chat_id = ?) WHERE chat_id = ?", (old_id, new_id))
         for table in ("messages", "flags", "prompts"):
             self.db.execute(f"DELETE FROM {table} WHERE chat_id = ?", (old_id,))
         self.db.execute("DELETE FROM chats WHERE chat_id = ?", (old_id,))
@@ -154,7 +190,7 @@ class Store:
         self._known.pop(new_id, None)
 
     def set(self, chat_id: int, key: str, value) -> None:
-        if key not in ("remind_hours", "quiet", "digest", "last_reminder"):
+        if key not in SETTINGS + SERVICE:
             raise ValueError(key)
         if isinstance(value, datetime):
             value = _iso(value)
@@ -162,18 +198,38 @@ class Store:
         self.db.execute(f"UPDATE chats SET {key} = ? WHERE chat_id = ?", (value, chat_id))
         self.db.commit()
 
+    def reset(self, chat_id: int) -> None:
+        """Возвращает настройки по умолчанию (кроме отметки, что админ уже их видел)."""
+        cols = ", ".join(f"{c} = NULL" for c in SETTINGS if c != "configured")
+        self.db.execute(f"UPDATE chats SET {cols} WHERE chat_id = ?", (chat_id,))
+        self.db.commit()
+
     def settings(self, chat_id: int) -> ChatSettings | None:
-        row = self.db.execute("SELECT chat_id, title, username, remind_hours, quiet, digest, last_reminder "
-                              "FROM chats WHERE chat_id = ?", (chat_id,)).fetchone()
+        cur = self.db.execute("SELECT * FROM chats WHERE chat_id = ?", (chat_id,))
+        row = cur.fetchone()
         if not row:
             return None
-        chat_id, title, username, remind, quiet, digest, last = row
+        r = dict(zip([d[0] for d in cur.description], row))
+
+        def pick(key, default):
+            return default if r.get(key) is None else r[key]
+
+        def when(key):
+            return datetime.fromisoformat(r[key]) if r.get(key) else None
+
         return ChatSettings(
-            chat_id=chat_id, title=title or "группа", username=username,
-            remind_hours=self.default_remind if remind is None else remind,
-            quiet=parse_quiet(self.default_quiet if quiet is None else quiet),
-            digest=True if digest is None else bool(digest),
-            last_reminder=datetime.fromisoformat(last) if last else None)
+            chat_id=chat_id, title=r.get("title") or "группа", username=r.get("username"),
+            remind_hours=pick("remind_hours", self.default_remind),
+            quiet=parse_quiet(pick("quiet", self.default_quiet)),
+            digest=bool(pick("digest", 1)),
+            last_reminder=when("last_reminder"),
+            tz_offset=pick("tz_offset", self.default_tz),
+            window_min=pick("window_min", 30),
+            paused_until=when("paused_until"),
+            digest_day=pick("digest_day", 0),
+            digest_hour=pick("digest_hour", 10),
+            last_digest=r.get("last_digest"),
+            configured=bool(pick("configured", 0)))
 
     def active_chats(self) -> list[ChatSettings]:
         ids = [r[0] for r in self.db.execute("SELECT chat_id FROM chats WHERE active = 1")]

@@ -68,8 +68,9 @@ msg.deleted = []
 ANYA, BORYA, VIKA = user(1, "Аня"), user(2, "Боря"), user(3, "Вика")
 
 
-def context(store, bot=None, args=None):
-    return SimpleNamespace(bot=bot or FakeBot(), bot_data={"store": store}, args=args or [])
+def context(store, bot=None, args=None, user_data=None):
+    return SimpleNamespace(bot=bot or FakeBot(), bot_data={"store": store}, args=args or [],
+                           user_data={} if user_data is None else user_data)
 
 
 def run(coro):
@@ -223,10 +224,9 @@ def test_settings_menu(tmp_path):
     assert "Футбол" in edits[-1][0] and "3 ч" in edits[-1][0]
     press(f"m:rs:{CHAT}:1")
     press(f"m:qs:{CHAT}:off")
-    press(f"m:d:{CHAT}")
+    press(f"m:dt:{CHAT}")
     s = store.settings(CHAT)
     assert (s.remind_hours, s.quiet, s.digest) == (1, None, False)
-    assert "1 ч" in edits[-1][0]
 
     n = len(edits)
     press(f"m:rs:{CHAT}:6", who=BORYA)                                    # не админ
@@ -341,6 +341,147 @@ def test_forged_menu_values_are_ignored(tmp_path):
         run(settings.on_menu(SimpleNamespace(callback_query=cq), context(store, bot)))
     s = store.settings(CHAT)
     assert s.remind_hours == 3 and s.quiet == (23, 9)
+
+
+def menu_presser(store, bot, user_data, who=ANYA):
+    edits = []
+
+    def press(data):
+        async def edit(text, **kw):
+            edits.append((text, kw))
+        cq = SimpleNamespace(data=data, from_user=who, edit_message_text=edit,
+                             message=SimpleNamespace(chat_id=who.id), answer=lambda *a, **k: _async(None))
+        run(settings.on_menu(SimpleNamespace(callback_query=cq), context(store, bot, user_data=user_data)))
+        return edits[-1] if edits else None
+    return press
+
+
+def test_quick_setup_wizard(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.register_chat(CHAT, "Футбол", None)
+    bot = FakeBot(admins={1})
+    replies = []
+
+    async def reply_text(text, **kw):
+        replies.append((text, kw))
+    message = SimpleNamespace(reply_text=reply_text)
+    update = SimpleNamespace(effective_user=ANYA, effective_message=message)
+    run(settings.cmd_start(update, context(store, bot, args=[f"cfg_{CHAT}"])))
+    assert "Быстрая настройка" in replies[-1][0]                  # первый вход — мастер
+
+    press = menu_presser(store, bot, {})
+    text, kw = press(f"m:pre:{CHAT}:study")
+    assert "Шаг 2 из 2" in text
+    callbacks = [b.callback_data for row in kw["reply_markup"].inline_keyboard for b in row]
+    assert f"m:ts:{CHAT}:420:w" in callbacks
+    text, _ = press(f"m:ts:{CHAT}:420:w")
+    assert "Готово" in text and "UTC+7" in text
+    s = store.settings(CHAT)
+    assert (s.remind_hours, s.quiet, s.tz_offset, s.configured) == (2, (22, 8), 420, True)
+
+    run(settings.cmd_start(update, context(store, bot, args=[f"cfg_{CHAT}"])))
+    assert "Быстрая настройка" not in replies[-1][0]              # дальше — сразу меню
+
+
+def test_custom_delay_typed(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.register_chat(CHAT, "Футбол", None)
+    bot = FakeBot(admins={1})
+    user_data = {}
+    press = menu_presser(store, bot, user_data)
+    press(f"m:ri:{CHAT}")
+    assert user_data["await"] == {"kind": "remind", "chat": CHAT}
+    replies = []
+
+    async def reply_text(text, **kw):
+        replies.append(text)
+
+    def say(text):
+        m = SimpleNamespace(text=text, from_user=ANYA, reply_text=reply_text)
+        run(settings.on_private_text(SimpleNamespace(effective_message=m), context(store, bot, user_data=user_data)))
+
+    say("через недельку")
+    assert "Не понял" in replies[-1] and "await" in user_data
+    say("45 мин")
+    assert store.settings(CHAT).remind_hours == 0.75 and "45 мин" in replies[-1]
+    assert "await" not in user_data
+
+
+def test_parse_delay():
+    p = settings.parse_delay
+    assert p("45 мин") == 0.75 and p("2 ч") == 2 and p("1,5 ч") == 1.5 and p("90") == 1.5
+    assert p("3") == 3 and p("2h") == 2 and p("30m") == 0.5
+    assert p("1 мин") is None and p("100 ч") is None and p("abc") is None and p("5 дней") is None
+
+
+def test_custom_quiet_hours_and_digest(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.register_chat(CHAT, "Футбол", None)
+    press = menu_presser(store, FakeBot(admins={1}), {})
+    text, kw = press(f"m:qb:{CHAT}:1")
+    assert f"m:qe:{CHAT}:1:1" not in [b.callback_data for r in kw["reply_markup"].inline_keyboard for b in r]
+    press(f"m:qe:{CHAT}:1:7")
+    press(f"m:dd:{CHAT}:4")
+    press(f"m:dh:{CHAT}:18")
+    press(f"m:qe:{CHAT}:5:5")                                       # одинаковые часы — игнор
+    s = store.settings(CHAT)
+    assert (s.quiet, s.digest_day, s.digest_hour) == ((1, 7), 4, 18)
+    assert "✏️ Свои часы: 1:00–7:00" in str(settings.quiet_menu(s)[1].to_dict())
+
+
+def test_pause_and_reset(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Кто идёт на матч в субботу?"))
+    press = menu_presser(store, FakeBot(admins={1}), {})
+    press(f"m:ps:{CHAT}:3h")
+    bot = FakeBot()
+    check(store, bot)
+    assert bot.sent == []                                           # на паузе
+    text, _ = press(f"m:c:{CHAT}")
+    assert "На паузе" in text
+    press(f"m:ws:{CHAT}:0")
+    press(f"m:xy:{CHAT}")
+    s = store.settings(CHAT)
+    assert s.paused_until is None and s.window_min == 30
+    check(store, bot)
+    assert len(bot.sent) == 1
+
+
+def test_timezone_drives_quiet_hours_and_digest(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.save_message(msg(1, 300, ANYA, "Кто идёт на матч в субботу?"))
+    now = datetime.now(timezone.utc)
+    # Ставим пояс так, чтобы у группы сейчас было 3 часа ночи → тихие часы 23–9.
+    off = (3 - now.hour) % 24
+    off = (off - 24 if off > 14 else off) * 60          # в пределах UTC−12…UTC+14
+    store.set(CHAT, "tz_offset", off)
+    s = store.settings(CHAT)
+    assert s.local(now).hour == 3
+    bot = FakeBot()
+    run(reminders.check_chat(bot, store, s, now))
+    assert bot.sent == []
+    store.set(CHAT, "tz_offset", off + 10 * 60 if off <= 0 else off - 10 * 60)   # у группы 13:00 или 17:00
+    run(reminders.check_chat(bot, store, store.settings(CHAT), now))
+    assert len(bot.sent) == 1
+    s = store.settings(CHAT)
+
+    # Итоги недели: ровно в выбранные день и час группы, один раз.
+    local = s.local(now)
+    store.set(CHAT, "digest_day", local.weekday())
+    store.set(CHAT, "digest_hour", local.hour)
+    bot = FakeBot()
+    store.save_message(msg(2, 280, BORYA, "в субботу иду"))
+    assert run(reminders.maybe_digest(bot, store, store.settings(CHAT), now))
+    assert "Итоги недели" in bot.sent[-1].text
+    assert not run(reminders.maybe_digest(bot, store, store.settings(CHAT), now))
+
+
+def test_preview_sent_to_dm(tmp_path):
+    store = Store(tmp_path / "t.sqlite")
+    store.register_chat(CHAT, "Футбол", None)
+    bot = FakeBot(admins={1})
+    menu_presser(store, bot, {})(f"m:e:{CHAT}")
+    assert len(bot.sent) == 3 and bot.sent[1].kw["reply_markup"].inline_keyboard[0][0].callback_data == "m:noop"
 
 
 async def _async(value):

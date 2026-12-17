@@ -67,7 +67,7 @@ def find_questions(df: pd.DataFrame, window_minutes: int = DEFAULT_WINDOW_MINUTE
     Args:
         df: сообщения, отсортированные по времени. Если есть колонка thread
             (ветка форума), каждая ветка обрабатывается отдельно.
-        window_minutes: сколько ждать неявного ответа.
+        window_minutes: сколько ждать неявного ответа; 0 — засчитывать только реплаи.
         closed_ids: id вопросов, закрытых вручную (кнопкой «уже решено»):
             они считаются отвеченными, answered_by = None.
 
@@ -115,7 +115,7 @@ def _find_in_thread(df: pd.DataFrame, window_minutes: int, closed_ids) -> pd.Dat
 
         # Неявный ответ: сообщение без реплая на что-то другое и не новый вопрос
         # (встречный вопрос без реплая обычно про своё, а не ответ).
-        pending = [q for q in pending if row.date - questions[q]["date"] <= window]
+        pending = [q for q in pending if row.date - questions[q]["date"] <= window] if window_minutes > 0 else []
         if pending and not asks and (pd.isna(target) or has_target):
             asker = questions[pending[-1]]["who"]
             if asker != who:

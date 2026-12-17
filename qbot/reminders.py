@@ -37,7 +37,10 @@ PROMPT_TTL = timedelta(minutes=30)
 
 
 def chat_questions(store: Store, chat_id: int, since: datetime) -> pd.DataFrame:
-    return find_questions(store.frame(chat_id, since), closed_ids=store.flagged(chat_id, "closed"))
+    s = store.settings(chat_id)
+    window = s.window_min if s else 30
+    return find_questions(store.frame(chat_id, since), window_minutes=window,
+                          closed_ids=store.flagged(chat_id, "closed"))
 
 
 def thread_id(value) -> int | None:
@@ -91,14 +94,18 @@ async def refresh_reminders(bot, store: Store, chat_id: int, answered: dict[int,
             log.info("Не удалось обновить напоминание %s: %s", msg_id, e)
 
 
+def single_reminder_html(author: str, text: str, waited: str) -> str:
+    return (f"❓ Вопрос от <b>{esc(author)}</b> ждёт ответа уже {waited}:\n"
+            f"«{esc(short(text, 200))}»\n\nЗнаете ответ? Нажмите «Ответить» 👇")
+
+
 async def send_reminder(bot, store: Store, settings: ChatSettings, due: pd.DataFrame, now) -> None:
     """Одно напоминание про вопросы из одной темы (или из чата без тем)."""
     ids = [int(i) for i in due["id"]]
     topic = thread_id(due.iloc[0]["thread"])
     if len(ids) == 1:
         q = due.iloc[0]
-        html = (f"❓ Вопрос от <b>{esc(q.author)}</b> ждёт ответа уже {ago(q.date, now)}:\n"
-                f"«{esc(short(q.text, 200))}»\n\nЗнаете ответ? Нажмите «Ответить» 👇")
+        html = single_reminder_html(q.author, q.text, ago(q.date, now))
         msg = await bot.send_message(settings.chat_id, html, parse_mode=ParseMode.HTML,
                                      message_thread_id=topic,
                                      reply_to_message_id=ids[0], allow_sending_without_reply=True,
@@ -118,7 +125,9 @@ def reminder_gap(settings: ChatSettings) -> timedelta:
     return timedelta(minutes=min(MAX_REMINDER_GAP_MIN, settings.remind_hours * 60))
 
 
-async def check_chat(bot, store: Store, settings: ChatSettings, now, local_hour: int) -> None:
+async def check_chat(bot, store: Store, settings: ChatSettings, now, local_hour: int | None = None) -> None:
+    if local_hour is None:
+        local_hour = settings.local(now).hour
     q = chat_questions(store, settings.chat_id, now - CHECK_LOOKBACK)
     if q.empty:
         return
@@ -129,7 +138,7 @@ async def check_chat(bot, store: Store, settings: ChatSettings, now, local_hour:
         await refresh_reminders(bot, store, settings.chat_id,
                                 {int(r.id): r.answered_by for r in answered.itertuples()})
     # 2. Новые напоминания — не в тихие часы и не чаще раза в reminder_gap.
-    if not settings.remind_hours or is_quiet(local_hour, settings.quiet):
+    if not settings.remind_hours or settings.paused(now) or is_quiet(local_hour, settings.quiet):
         return
     if settings.last_reminder and now - settings.last_reminder < reminder_gap(settings):
         return
@@ -151,10 +160,11 @@ async def check_chat(bot, store: Store, settings: ChatSettings, now, local_hour:
 
 async def check_all(context: ContextTypes.DEFAULT_TYPE) -> None:
     store: Store = context.bot_data["store"]
-    now, hour = now_utc(), datetime.now().hour
+    now = now_utc()
     for settings in store.active_chats():
         try:
-            await check_chat(context.bot, store, settings, now, hour)
+            await check_chat(context.bot, store, settings, now)
+            await maybe_digest(context.bot, store, settings, now)
         except ChatMigrated as e:
             log.info("Чат %s стал супергруппой %s", settings.chat_id, e.new_chat_id)
             store.migrate_chat(settings.chat_id, e.new_chat_id)
@@ -176,21 +186,18 @@ async def expire_prompts(bot, store: Store, now) -> None:
         store.delete_prompt(chat_id, msg_id)
 
 
-async def weekly_digest(context: ContextTypes.DEFAULT_TYPE) -> None:
-    store: Store = context.bot_data["store"]
-    for settings in store.active_chats():
-        if not settings.digest:
-            continue
-        try:
-            q = chat_questions(store, settings.chat_id, now_utc() - timedelta(days=7))
-            text = stats_text(q, 7)
-            if text:
-                await context.bot.send_message(settings.chat_id, "📊 Итоги недели\n\n" + text,
-                                               parse_mode=ParseMode.HTML)
-        except Forbidden:
-            store.deactivate(settings.chat_id)
-        except Exception:
-            log.exception("Не удалось отправить сводку в чат %s", settings.chat_id)
+async def maybe_digest(bot, store: Store, settings: ChatSettings, now) -> bool:
+    """Итоги недели в выбранный день и час по времени группы, не больше раза в день."""
+    local = settings.local(now)
+    if (not settings.digest or settings.paused(now) or local.weekday() != settings.digest_day
+            or local.hour != settings.digest_hour or settings.last_digest == local.date().isoformat()):
+        return False
+    store.set(settings.chat_id, "last_digest", local.date().isoformat())
+    text = stats_text(chat_questions(store, settings.chat_id, now - timedelta(days=7)), 7)
+    if not text:
+        return False
+    await bot.send_message(settings.chat_id, "📊 Итоги недели\n\n" + text, parse_mode=ParseMode.HTML)
+    return True
 
 
 # ---------- кнопки и ответы ----------
